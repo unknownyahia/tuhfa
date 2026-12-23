@@ -1,0 +1,33 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The look of the app on every Android. Whatever is not about the launch screen belongs here, and only here. -->
+    <style name="Base" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <item name="android:textViewStyle">@style/Text</item>
+        <item name="editTextStyle">@style/Field</item>
+    </style>
+
+    <!-- Shown until the first page is drawn. Android 12 and later have another one, in values-v31. -->
+    <style name="AppTheme" parent="Base">
+        <item name="android:windowBackground">@drawable/launch_screen</item>
+    </style>
+
+    <!-- Arabic letters reach beyond their own width: the arm of ك in front, the tail of ر behind. Android does two
+         things about it, and both go wrong in React Native 0.81.
+         It cuts a text off at its edge, unless there is a shadow. So every text has one that nobody can see.
+         Since Android 15 it asks for more room than React Native has measured. The last word of a button then moves to
+         a second line, where nobody can see it either. So both measure the old way. -->
+    <style name="Text" parent="@android:style/Widget.Material.TextView">
+        <item name="android:shadowColor">#00FFFFFF</item>
+        <item name="android:shadowRadius">16</item>
+        <item name="android:useBoundsForWidth" tools:targetApi="35">false</item>
+    </style>
+
+    <!-- The same for the boxes people write in. -->
+    <style name="Field" parent="Widget.AppCompat.EditText">
+        <item name="android:shadowColor">#00FFFFFF</item>
+        <item name="android:shadowRadius">16</item>
+        <item name="android:useBoundsForWidth" tools:targetApi="35">false</item>
+    </style>
+
+</resources>

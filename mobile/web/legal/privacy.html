@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= brand.name %> | Privacy policy | سياسة الخصوصية</title>
+    <style><%= legalStyle %></style>
+  </head>
+  <body>
+    <a class="brand" href="<%= folder %>"><svg aria-hidden="true" width="34" height="27" viewBox="0 0 40 32" fill="none"><path d="M5 13c0 10.5 6.5 15 15 15s15-4.5 15-15" stroke="#C2185B" stroke-width="5.5" stroke-linecap="round"/><circle cx="14.5" cy="6.5" r="3.7" fill="#C2185B"/><circle cx="25.5" cy="6.5" r="3.7" fill="#C2185B"/></svg><%= brand.name %></a>
+    <p class="draft"><strong>Draft.</strong> A lawyer must review this page before launch (docs/TASKS.md, L-01). Remove this box after the review.</p>
+    <p><a href="#en">English</a>, <a href="#ar" lang="ar">العربية</a></p>
+
+    <section id="en">
+      <h1>Privacy policy</h1>
+      <p>This explains what <%= brand.name %> keeps about you, why, and how to remove it.</p>
+      <h2>What we keep</h2>
+      <ul>
+        <li><strong>Your account:</strong> email address, username, bio, language and privacy choices.</li>
+        <li><strong>What you share:</strong> updates, comments, likes, saved items, reports and the people you block.</li>
+        <li><strong>The place you pick for an update:</strong> a known place, an area, or a point on the map rounded to about 110 metres.</li>
+        <li><strong>Photos you add:</strong> the picture itself. The location, the time and the phone details stored inside it are removed, and the original is deleted.</li>
+        <li><strong>Security records:</strong> how often an account uses each action, and what our team decided about something you shared, by which rule and why.</li>
+        <li><strong>Counts:</strong> how many visits there were, how many found something, and which of ten general things, such as a hotel, people looked for in vain. No account, address, position or word you typed goes with them.</li>
+        <li><strong>Mistakes in the app:</strong> what went wrong, on which kind of page and in which version. Anything you typed is removed first.</li>
+      </ul>
+      <h2>What we do not keep</h2>
+      <ul>
+        <li><strong>Your exact position.</strong> Your device sorts nearby results by itself. Your exact position is never sent to us. If you search “near me”, we receive the names of the areas around you and nothing more exact.</li>
+        <li>We do not sell data, and we do not use it to follow you across other apps or websites.</li>
+      </ul>
+      <h2>Who can see it</h2>
+      <p>Anyone can see your updates, comments and username. Turn on “Hide my name” to show “<%= brand.name %> member” instead of your username. Your email address is never shown to other people.</p>
+      <h2>Who helps us run it</h2>
+      <p>Google Firebase stores the data and runs the service. Map images come from the map provider named on the map. If short area summaries by an AI provider are turned on, that provider receives the text of public updates and no account details.</p>
+      <h2>How long we keep it</h2>
+      <p>Until you delete it or your account. Deleting an account removes your data, usually within a few minutes. What our team decided stays for as long as the law requires: the words it was about go after 180 days, and at once when you delete your account.</p>
+      <h2>Your choices</h2>
+      <p>In the app, open Account and privacy to download your data, change what is shown or delete your account. You can also <a href="delete-account.html">ask for deletion here</a>.</p>
+      <h2>Contact</h2>
+      <p><a href="mailto:<%= supportEmail %>"><%= supportEmail %></a></p>
+    </section>
+
+    <section id="ar" lang="ar" dir="rtl">
+      <h1>سياسة الخصوصية</h1>
+      <p>توضح هذه الصفحة ما يحتفظ به تطبيق <%= brand.nameAr %> عنك، ولماذا، وكيف يمكنك حذفه.</p>
+      <h2>ما نحتفظ به</h2>
+      <ul>
+        <li><strong>حسابك:</strong> البريد الإلكتروني واسم المستخدم والنبذة واللغة وخيارات الخصوصية.</li>
+        <li><strong>ما تشاركه:</strong> التحديثات والتعليقات والإعجابات والمحفوظات والبلاغات والأشخاص الذين تحظرهم.</li>
+        <li><strong>المكان الذي تختاره للتحديث:</strong> مكان معروف أو منطقة أو نقطة على الخريطة مقرّبة إلى نحو 110 أمتار.</li>
+        <li><strong>الصور التي تضيفها:</strong> الصورة نفسها فقط. نزيل الموقع والوقت وتفاصيل الهاتف المحفوظة داخلها، ونحذف الأصل.</li>
+        <li><strong>سجلات الأمان:</strong> عدد مرات استخدام كل إجراء، وما قرره فريقنا بشأن ما شاركته، وبأي قاعدة، ولماذا.</li>
+        <li><strong>أعداد فقط:</strong> كم زيارة حدثت، وكم منها وجد شيئًا، وأي نوع من عشرة أنواع عامة، مثل فندق، بُحث عنه دون نتيجة. لا يرافقها حساب أو عنوان أو موقع أو أي كلمة كتبتها.</li>
+        <li><strong>أعطال التطبيق:</strong> ما الذي تعطل، وفي أي نوع من الصفحات وأي إصدار. نزيل أولًا أي شيء كتبته.</li>
+      </ul>
+      <h2>ما لا نحتفظ به</h2>
+      <ul>
+        <li><strong>موقعك الدقيق.</strong> يرتب جهازك النتائج القريبة بنفسه، ولا يُرسل موقعك الدقيق إلينا أبدًا. إذا بحثت «بالقرب مني» نستلم أسماء المناطق المحيطة بك فقط، لا شيء أدق من ذلك.</li>
+        <li>لا نبيع البيانات ولا نستخدمها لتتبعك عبر تطبيقات أو مواقع أخرى.</li>
+      </ul>
+      <h2>من يستطيع رؤيتها</h2>
+      <p>يستطيع أي شخص رؤية تحديثاتك وتعليقاتك واسم المستخدم. فعّل «إخفاء اسمي» ليظهر «عضو في <%= brand.nameAr %>» بدلًا من اسمك. لا يظهر بريدك الإلكتروني للآخرين أبدًا.</p>
+      <h2>من يساعدنا في تشغيل الخدمة</h2>
+      <p>تخزن خدمة Google Firebase البيانات وتشغّل الخدمة. تأتي صور الخرائط من مزود الخرائط المذكور عليها. إذا فُعّلت ملخصات المناطق بالذكاء الاصطناعي، يستلم المزود نص المنشورات العامة فقط دون أي بيانات حساب.</p>
+      <h2>مدة الاحتفاظ</h2>
+      <p>إلى أن تحذفها أو تحذف حسابك. يؤدي حذف الحساب إلى إزالة بياناتك، غالبًا خلال دقائق. تبقى قرارات فريقنا للمدة التي يفرضها القانون، أما النص الذي تتعلق به فيُحذف بعد 180 يومًا، أو فورًا عند حذف حسابك.</p>
+      <h2>خياراتك</h2>
+      <p>افتح «الحساب والخصوصية» في التطبيق لتنزيل بياناتك أو تغيير ما يظهر منها أو حذف حسابك. يمكنك أيضًا <a href="delete-account.html#ar">طلب الحذف من هنا</a>.</p>
+      <h2>التواصل</h2>
+      <p><a href="mailto:<%= supportEmail %>"><%= supportEmail %></a></p>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,348 @@
+{
+  "about": "Every query that needs more than Firestore's automatic single-field indexes. Checked by scripts/check-queries.cjs. A range or an `in` counts too: a range as `order`, an `in` as `equals`.",
+  "queries": [
+    {
+      "file": "mobile/src/features/discovery/discoveryRepository.ts",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind"
+      ],
+      "order": [
+        [
+          "activityAt",
+          "desc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/features/discovery/discoveryRepository.ts",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind"
+      ],
+      "order": [
+        [
+          "endsAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/features/discovery/discoveryRepository.ts",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind"
+      ],
+      "contains": "searchTokens",
+      "order": [
+        [
+          "activityAt",
+          "desc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/features/discovery/discoveryRepository.ts",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind"
+      ],
+      "contains": "searchTokens",
+      "order": [
+        [
+          "endsAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/features/discovery/discoveryRepository.ts",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind",
+        "areaId"
+      ],
+      "order": [
+        [
+          "activityAt",
+          "desc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/features/discovery/discoveryRepository.ts",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind",
+        "areaId"
+      ],
+      "order": [
+        [
+          "endsAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/features/discovery/discoveryRepository.ts",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind",
+        "areaId"
+      ],
+      "contains": "searchTokens",
+      "order": [
+        [
+          "activityAt",
+          "desc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/features/discovery/discoveryRepository.ts",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind",
+        "areaId"
+      ],
+      "contains": "searchTokens",
+      "order": [
+        [
+          "endsAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/features/discovery/discoveryRepository.ts",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind",
+        "placeId"
+      ],
+      "order": [
+        [
+          "activityAt",
+          "desc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/services/eventService.ts",
+      "collection": "events",
+      "equals": [
+        "organizationId"
+      ],
+      "order": [
+        [
+          "endsAt",
+          "desc"
+        ]
+      ]
+    },
+    {
+      "file": "mobile/src/repositories/staffRepository.ts",
+      "collection": "reports",
+      "equals": [
+        "status"
+      ],
+      "order": [
+        [
+          "severity",
+          "asc"
+        ],
+        [
+          "createdAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "functions/src/moderation.js",
+      "collection": "reports",
+      "equals": [
+        "targetKey",
+        "status"
+      ]
+    },
+    {
+      "file": "functions/src/moderation.js",
+      "collection": "reports",
+      "equals": [
+        "targetUserId",
+        "status"
+      ]
+    },
+    {
+      "file": "functions/src/events.js",
+      "collection": "favorites",
+      "group": true,
+      "equals": [
+        "itemId"
+      ]
+    },
+    {
+      "file": "functions/src/maintenance.js",
+      "collection": "events",
+      "equals": [
+        "state"
+      ],
+      "order": [
+        [
+          "endsAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "functions/src/maintenance.js",
+      "collection": "discoverableItems",
+      "equals": [
+        "kind"
+      ],
+      "order": [
+        [
+          "endsAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "functions/src/maintenance.js",
+      "collection": "posts",
+      "equals": [
+        "state"
+      ],
+      "order": [
+        [
+          "deletedAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "functions/src/maintenance.js",
+      "collection": "reports",
+      "equals": [
+        "status"
+      ],
+      "order": [
+        [
+          "updatedAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "functions/src/maintenance.js",
+      "collection": "comments",
+      "group": true,
+      "equals": [
+        "userId"
+      ]
+    },
+    {
+      "file": "functions/src/maintenance.js",
+      "collection": "comments",
+      "group": true,
+      "equals": [
+        "state"
+      ]
+    },
+    {
+      "file": "functions/src/insights.js",
+      "collection": "users",
+      "equals": [
+        "leaderboardOptIn"
+      ],
+      "order": [
+        [
+          "xp",
+          "desc"
+        ]
+      ]
+    },
+    {
+      "file": "functions/src/insights.js",
+      "collection": "discoverableItems",
+      "equals": [
+        "areaId",
+        "kind"
+      ],
+      "order": [
+        [
+          "activityAt",
+          "desc"
+        ]
+      ]
+    },
+    {
+      "file": "functions/src/insights.js",
+      "collection": "discoverableItems",
+      "equals": [
+        "areaId",
+        "kind"
+      ],
+      "order": [
+        [
+          "endsAt",
+          "asc"
+        ]
+      ]
+    },
+    {
+      "file": "functions/src/privacy.js",
+      "collection": "comments",
+      "group": true,
+      "equals": [
+        "userId"
+      ]
+    },
+    {
+      "file": "functions/src/privacy.js",
+      "collection": "comments",
+      "group": true,
+      "equals": [
+        "authorId"
+      ]
+    },
+    {
+      "file": "functions/src/privacy.js",
+      "collection": "reactions",
+      "group": true,
+      "equals": [
+        "userId"
+      ]
+    },
+    {
+      "file": "functions/src/privacy.js",
+      "collection": "notifications",
+      "group": true,
+      "equals": [
+        "actorId"
+      ]
+    },
+    {
+      "file": "functions/src/privacy.js",
+      "collection": "blocks",
+      "group": true,
+      "equals": [
+        "blockedUserId"
+      ]
+    }
+  ],
+  "files": {
+    "functions/src/events.js": "dcffd73e4897",
+    "functions/src/insights.js": "d404151feb24",
+    "functions/src/maintenance.js": "99fdcc9caf5e",
+    "functions/src/moderation.js": "9dbd108c9217",
+    "functions/src/photos.js": "2293b872c25e",
+    "functions/src/privacy.js": "a69075881d8a",
+    "functions/src/usage.js": "fcf24a524951",
+    "mobile/src/features/discovery/discoveryRepository.ts": "a42f1f83a332",
+    "mobile/src/repositories/favoriteRepository.ts": "0198d7358da2",
+    "mobile/src/repositories/notificationRepository.ts": "094759fd193a",
+    "mobile/src/repositories/staffRepository.ts": "bbce5d2c5930",
+    "mobile/src/services/eventService.ts": "660cfd5f4b5f"
+  }
+}

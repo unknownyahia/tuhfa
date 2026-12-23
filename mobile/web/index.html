@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title><%= brand.name %></title>
+    <meta name="description" content="<%= brand.tagline %>. <%= brand.taglineAr %>." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A1F27" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="<%= brand.name %>" />
+    <meta property="og:title" content="<%= brand.name %> <%= brand.nameAr %>" />
+    <meta property="og:description" content="<%= brand.tagline %>. <%= brand.taglineAr %>." />
+    <meta property="og:image" content="<%= host %><%= require('./og.jpg') %>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="<%= require('./icons/favicon-48.png') %>" />
+    <link rel="manifest" href="<%= folder %>app.webmanifest" />
+    <% if (isHosted) { %><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin /><% } %>
+    <link rel="apple-touch-icon" href="<%= require('./icons/apple-touch-icon.png') %>" />
+    <style>
+      html, body, #root { height: 100%; }
+      body, #root { display: flex; flex: 1; }
+      #root > div { flex: 1; }
+      body { background: #ffffff; margin: 0; }
+      noscript { font: 17px/1.6 system-ui, sans-serif; margin: 40px auto; padding: 0 20px; }
+      @media (prefers-color-scheme: dark) { body { background: #0a1f27; color: #f0f7f5; } }
+    </style>
+  </head>
+  <body>
+    <noscript><%= brand.name %> needs JavaScript. <span lang="ar" dir="rtl">يحتاج هذا الموقع إلى جافاسكربت.</span></noscript>
+    <div id="root"></div>
+  </body>
+</html>

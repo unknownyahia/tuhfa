@@ -1,0 +1,26 @@
+name: Something is wrong
+description: A mistake, or something that nearly was one. Small ones count.
+labels: [problem]
+body:
+  - type: textarea
+    id: seen
+    attributes:
+      label: What did you see?
+      description: What you did, what happened, what you expected. The language, and phone or website.
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Whom does it hurt, and how much?
+      placeholder: Everyone who searches in Arabic. They think that we have nothing.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why did it happen?
+      description: Leave it empty until you know. A guess is fine when it says that it is one.
+  - type: textarea
+    id: unnoticed
+    attributes:
+      label: Why did nobody notice?
+      description: Usually the better question. The answer becomes the guard in docs/PROBLEMS.md.

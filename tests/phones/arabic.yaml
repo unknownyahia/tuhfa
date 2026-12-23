@@ -1,0 +1,55 @@
+# The same in Arabic. The first tab stands on the right.
+appId: ${APP}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Where to (first|today|tonight).
+    timeout: 60000
+- tapOn: Profile
+- takeScreenshot: 1-guest-profile
+- tapOn: Account and privacy
+- tapOn: العربية
+- extendedWaitUntil:
+    visible: الحساب والخصوصية
+    timeout: 10000
+- takeScreenshot: 2-settings
+- tapOn: رجوع
+- tapOn: الرئيسية
+- extendedWaitUntil:
+    visible: .*قهوة اليوم من إثيوبيا.*
+    timeout: 30000
+- assertVisible:
+    text: الرئيسية
+    rightOf: الحساب
+- takeScreenshot: 3-home
+- scrollUntilVisible:
+    element: تستحق المشوار
+- takeScreenshot: 4-home-below
+
+- tapOn: الاستكشاف
+- tapOn: بحث
+- inputText: مقهى هادئ
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: مقهى الصفحة الهادئة.*
+    timeout: 30000
+- takeScreenshot: 5-search
+# The place and not the update about it: after its name comes the English one.
+- scrollUntilVisible:
+    element: مقهى الصفحة الهادئة(,? Quiet.*)?
+    centerElement: true
+- tapOn: مقهى الصفحة الهادئة(,? Quiet.*)?
+- extendedWaitUntil:
+    visible: الاتجاهات
+    timeout: 20000
+- takeScreenshot: 6-place
+- tapOn: رجوع
+
+# The app opens in the language someone chose, also after it was closed.
+- stopApp
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: إلى أين .*
+    timeout: 60000

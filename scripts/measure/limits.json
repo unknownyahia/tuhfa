@@ -1,0 +1,23 @@
+{
+  "about": "What we accept. A share has no unit. `least` and `most` are a little worse than the number was when it was set, so that chance does not raise an alarm. docs/HOW_WE_WORK.md says where each number is measured.",
+  "limits": {
+    "search.name.en": { "least": 0.98, "what": "a place by its whole name, among the first five" },
+    "search.name.ar": { "least": 0.97, "what": "the same in Arabic" },
+    "search.start.en": { "least": 0.97, "what": "by the first two words of its name" },
+    "search.start.ar": { "least": 0.94, "what": "the same in Arabic" },
+    "search.slip.en": { "least": 0.96, "what": "by its name with one slip of the finger" },
+    "search.slip.ar": { "least": 0.81, "what": "the same in Arabic" },
+    "search.offered.en": { "least": 0.96, "what": "\"Where is this?\": by its first two words, among the four offered" },
+    "search.offered.ar": { "least": 0.97, "what": "the same in Arabic" },
+    "search.kind.en": { "least": 0.80, "what": "\"cafes in Najma\": how many of the first five are cafes, and there" },
+    "search.kind.ar": { "least": 0.85, "what": "the same in Arabic" },
+    "search.kindSlip.en": { "least": 0.71, "what": "the same with one slip" },
+    "search.kindSlip.ar": { "least": 0.70, "what": "the same in Arabic, with one slip" },
+    "search.inAnArea": { "least": 0.95, "what": "real places that lie in an area people can choose" },
+    "download.first": { "most": 445, "unit": "KB", "what": "scripts before the first page works, compressed" },
+    "download.largestLater": { "most": 60, "unit": "KB", "what": "the largest part that is loaded when it is needed" },
+    "page.jump": { "most": 0.1, "unit": "", "what": "how much a page moves while it loads (CLS). Google calls 0.1 good" },
+    "page.pictures": { "most": 650, "unit": "KB", "what": "pictures loaded before anyone scrolls, on a phone" },
+    "tests.noticed": { "least": 1, "what": "broken promises that a test notices" }
+  }
+}

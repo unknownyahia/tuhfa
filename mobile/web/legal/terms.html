@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= brand.name %> | Terms | الشروط</title>
+    <style><%= legalStyle %></style>
+  </head>
+  <body>
+    <a class="brand" href="<%= folder %>"><svg aria-hidden="true" width="34" height="27" viewBox="0 0 40 32" fill="none"><path d="M5 13c0 10.5 6.5 15 15 15s15-4.5 15-15" stroke="#C2185B" stroke-width="5.5" stroke-linecap="round"/><circle cx="14.5" cy="6.5" r="3.7" fill="#C2185B"/><circle cx="25.5" cy="6.5" r="3.7" fill="#C2185B"/></svg><%= brand.name %></a>
+    <p class="draft"><strong>Draft.</strong> A lawyer must review this page before launch (docs/TASKS.md, L-01). Remove this box after the review. This is version 1. A change that people must accept again needs a new CURRENT_TERMS_VERSION.</p>
+    <p><a href="#en">English</a>, <a href="#ar" lang="ar">العربية</a></p>
+
+    <section id="en">
+      <h1>Terms of use</h1>
+      <p>By creating an account on <%= brand.name %> you agree to these terms.</p>
+      <h2>What you share</h2>
+      <ul>
+        <li>Share only what is true and what you have the right to share. It stays yours, and you let us show it in the service.</li>
+        <li>No abuse, threats, hate, sexual content, scams, spam or private details about other people.</li>
+        <li>No photos of people who have not agreed to be shown, also when they were taken in a public place.</li>
+        <li>Follow the law in Qatar and the place you are in.</li>
+      </ul>
+      <h2>What we do about abuse</h2>
+      <p>We have no tolerance for abusive content or abusive people. Anyone can report an update, comment, event, place or person, and can block a person. We review reports within 24 hours, remove what breaks these terms and suspend accounts that keep doing it. You are told which rule it was, and you can ask us once to look again. <a href="/how-it-works">How it works</a> shows how often we did what we promise here.</p>
+      <h2>Events and organizations</h2>
+      <p>Organizers are responsible for their events. “Sponsored” marks events an organization promotes.</p>
+      <h2>The service</h2>
+      <p>Check opening times, prices and conditions with the place itself before you go. We may change or stop parts of the service.</p>
+      <h2>Contact</h2>
+      <p><a href="mailto:<%= supportEmail %>"><%= supportEmail %></a></p>
+    </section>
+
+    <section id="ar" lang="ar" dir="rtl">
+      <h1>شروط الاستخدام</h1>
+      <p>عند إنشاء حساب في <%= brand.nameAr %> فإنك توافق على هذه الشروط.</p>
+      <h2>ما تشاركه</h2>
+      <ul>
+        <li>شارك ما هو صحيح وما يحق لك مشاركته فقط. يبقى المحتوى ملكك، وتسمح لنا بعرضه في الخدمة.</li>
+        <li>يُمنع الإيذاء والتهديد والكراهية والمحتوى الجنسي والاحتيال والرسائل المزعجة ونشر معلومات خاصة عن الآخرين.</li>
+        <li>يُمنع نشر صور أشخاص لم يوافقوا على ظهورهم، حتى لو التُقطت في مكان عام.</li>
+        <li>التزم بقوانين دولة قطر والمكان الذي أنت فيه.</li>
+      </ul>
+      <h2>كيف نتعامل مع الإساءة</h2>
+      <p>لا نتسامح مع المحتوى المسيء أو الأشخاص المسيئين. يمكن لأي شخص الإبلاغ عن تحديث أو تعليق أو فعالية أو مكان أو شخص، ويمكنه حظر أي شخص. نراجع البلاغات خلال 24 ساعة ونزيل ما يخالف هذه الشروط ونوقف الحسابات التي تكرر المخالفة. نخبرك بالقاعدة التي خالفها المحتوى، ويمكنك أن تطلب منا مراجعته مرة أخرى، مرة واحدة. تعرض صفحة <a href="/how-it-works">كيف يعمل التطبيق</a> مدى التزامنا بما نعد به هنا.</p>
+      <h2>الفعاليات والجهات</h2>
+      <p>منظمو الفعاليات مسؤولون عن فعالياتهم. تشير كلمة «ممول» إلى فعالية تروّج لها جهة.</p>
+      <h2>الخدمة</h2>
+      <p>تأكد من مواعيد العمل والأسعار والظروف من المكان نفسه قبل زيارتك. قد نغيّر أجزاء من الخدمة أو نوقفها.</p>
+      <h2>التواصل</h2>
+      <p><a href="mailto:<%= supportEmail %>"><%= supportEmail %></a></p>
+    </section>
+  </body>
+</html>

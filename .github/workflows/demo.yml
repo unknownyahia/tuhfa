@@ -1,0 +1,60 @@
+# Puts the demo on GitHub's free pages with every change on main: https://unknownyahia.github.io/tuhfa/
+# Once, by hand: Settings > Pages > Source: GitHub Actions. Only public repositories have free pages.
+name: Demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # Until somebody has turned the pages on, there is nowhere to put the demo. That is no mistake.
+  ready:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      pages: ${{ steps.ask.outputs.pages }}
+    steps:
+      - id: ask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then
+            echo "pages=on" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The demo waits for Settings > Pages > Source: GitHub Actions"
+          fi
+
+  demo:
+    needs: ready
+    if: needs.ready.outputs.pages == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - run: npm ci && npm --prefix functions ci && npm --prefix mobile ci
+      # Builds it and uses it, so that a broken demo is not put online.
+      - run: npm run test:demo
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: mobile/dist
+      - id: pages
+        uses: actions/deploy-pages@v5

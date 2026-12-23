@@ -1,0 +1,6 @@
+/* Written by scripts/set-brand.cjs */
+CFBundleDisplayName = "تحفة";
+CFBundleName = "تحفة";
+NSCameraUsageDescription = "يستخدم التطبيق الكاميرا عندما تلتقط صورة لمشاركتها.";
+NSLocationWhenInUseUsageDescription = "يستخدم التطبيق موقعك لعرض ما هو قريب منك واقتراح المنطقة عندما تشارك شيئًا. لا تتم مشاركة موقعك الدقيق أبدًا.";
+NSPhotoLibraryUsageDescription = "يستخدم التطبيق فقط الصورة التي تختار مشاركتها.";

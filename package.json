@@ -1,0 +1,53 @@
+{
+  "name": "city-guide",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "setup": "node scripts/check-setup.cjs --before-install && npm ci && npm --prefix functions ci && npm --prefix mobile ci && npm run env -- local && node scripts/check-setup.cjs",
+    "local": "node scripts/local.cjs",
+    "local:seed": "node scripts/seed-local.cjs",
+    "verify": "npm run brand:check && npm run docs:check && npm run shared:check && npm run queries:check && npm run typecheck && npm run lint && npm run test:shared && npm run test:backend && npm run test:app && npm run test:demo && npm run test:web && npm run measure",
+    "typecheck": "npm --prefix mobile run typecheck",
+    "lint": "npm --prefix mobile run lint && npm --prefix functions run lint",
+    "test:shared": "node --test tests/shared.test.cjs",
+    "test:backend": "node scripts/run-tests.cjs",
+    "test:demo": "npm run env -- demo && npm run web:build && node --test tests/web/demo.test.cjs",
+    "test:web": "npm run env -- local && npm run web:build && npm run test:web:journeys && npm run test:web:accessibility",
+    "test:web:journeys": "node scripts/run-tests.cjs web/journeys",
+    "test:web:accessibility": "node scripts/run-tests.cjs web/accessibility",
+    "test:app": "npm run env -- local && node scripts/run-tests.cjs phones/pages",
+    "test:phones": "node scripts/run-tests.cjs phones/journeys",
+    "demo": "npm run env -- demo && npm run web:build && node tests/support/site.cjs --demo",
+    "web:build": "npm --prefix mobile run web:build",
+    "env": "node scripts/set-env.cjs",
+    "brand": "node scripts/set-brand.cjs",
+    "brand:check": "node scripts/set-brand.cjs --check",
+    "shared:build": "node scripts/build-shared.cjs",
+    "shared:check": "node scripts/build-shared.cjs --check",
+    "admin": "node scripts/make-admin.cjs",
+    "places:import": "node scripts/import-places.cjs",
+    "places:check": "node scripts/check-places.cjs",
+    "measure": "node scripts/measure.cjs",
+    "docs:check": "node scripts/check-docs.cjs",
+    "queries:check": "node scripts/check-queries.cjs",
+    "rebuild": "node scripts/rebuild.cjs",
+    "load": "node scripts/load-check.cjs",
+    "explain": "node scripts/explain-crash.cjs",
+    "deploy": "node scripts/deploy.cjs",
+    "start": "npm --prefix mobile start",
+    "ios": "npm --prefix mobile run ios",
+    "android": "npm --prefix mobile run android",
+    "web": "npm --prefix mobile run web"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "firebase": "^13.5.1",
+    "firebase-tools": "^15.14.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "~5.9.2"
+  }
+}

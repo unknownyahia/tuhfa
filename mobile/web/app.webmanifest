@@ -1,0 +1,15 @@
+{
+  "name": "<%= brand.name %> <%= brand.nameAr %>",
+  "short_name": "<%= brand.name %>",
+  "description": "<%= brand.tagline %>. <%= brand.taglineAr %>.",
+  "start_url": "<%= folder %>home",
+  "scope": "<%= folder %>",
+  "display": "standalone",
+  "background_color": "#C2185B",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "<%= require('./icons/icon-192.png') %>", "sizes": "192x192", "type": "image/png" },
+    { "src": "<%= require('./icons/icon-512.png') %>", "sizes": "512x512", "type": "image/png" },
+    { "src": "<%= require('./icons/icon-512.png') %>", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,6 @@
+/* Written by scripts/set-brand.cjs */
+CFBundleDisplayName = "Tuhfa";
+CFBundleName = "Tuhfa";
+NSCameraUsageDescription = "Tuhfa uses the camera when you take a photo to share.";
+NSLocationWhenInUseUsageDescription = "Tuhfa uses your location to show what is near you and to suggest the area when you share something. Your exact position is never shared.";
+NSPhotoLibraryUsageDescription = "Tuhfa uses only the photo you choose to share.";

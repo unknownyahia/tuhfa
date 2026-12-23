@@ -1,0 +1,166 @@
+rules_version = '2';
+
+// One idea holds this file together:
+//
+//   discoverableItems holds public copies and nothing else. If a document is there,
+//   anyone may read it. Hiding or deleting something removes its public copy.
+//
+// Everything people publish is written by Cloud Functions, so almost every write is refused
+// here. The few client writes are to a person's own settings, saved items and inbox.
+//
+// docs/specs/VISIBILITY.md has the full table. tests/rules.emulator.test.cjs checks every cell of it.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Read from the account on every request, so removing a role takes effect at once.
+    function hasRole(roles) {
+      return signedIn() && me().role in roles && me().status == 'active';
+    }
+
+    function isStaff() {
+      return hasRole(['moderator', 'admin']);
+    }
+
+    function pageOf(size) {
+      return request.query.limit != null && request.query.limit <= size;
+    }
+
+    // ---- Public ---------------------------------------------------------------------------
+
+    match /config/public {
+      allow get: if true;
+    }
+
+    // `words`: every word in the names of places and events. `numbers`: how reports were answered,
+    // without saying what about or by whom. Both are made from what is public.
+    match /config/{document} {
+      allow get: if document in ['words', 'numbers'];
+    }
+
+    match /discoverableItems/{itemId} {
+      allow get: if true;
+      allow list: if pageOf(60);
+
+      // Comments go dark with their item: when the item is gone, exists() is false.
+      match /comments/{commentId} {
+        allow list: if pageOf(50) &&
+          exists(/databases/$(database)/documents/discoverableItems/$(itemId));
+      }
+    }
+
+    // ---- A person's own data --------------------------------------------------------------
+
+    match /users/{userId} {
+      // Holds the email address, so moderators work from the report preview instead.
+      allow get: if isSelf(userId) || hasRole(['admin']);
+
+      // Username, privacy and terms go through updateProfile. Role, status and XP never come from a client.
+      allow update: if isSelf(userId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['language', 'updatedAt']) &&
+        request.resource.data.language in ['en', 'ar'] &&
+        request.resource.data.updatedAt == request.time;
+
+      // The document id is the public item id, for example update_abc, place_xyz, event_123.
+      match /favorites/{itemId} {
+        allow read: if isSelf(userId);
+        allow create, update: if isSelf(userId) &&
+          request.resource.data.keys().hasOnly(['itemId', 'createdAt']) &&
+          request.resource.data.itemId == itemId &&
+          request.resource.data.createdAt == request.time &&
+          exists(/databases/$(database)/documents/discoverableItems/$(itemId));
+        allow delete: if isSelf(userId);
+      }
+
+      match /notifications/{notificationId} {
+        allow get: if isSelf(userId);
+        allow list: if isSelf(userId) && pageOf(50);
+        allow update: if isSelf(userId) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead', 'readAt']) &&
+          request.resource.data.isRead == true &&
+          request.resource.data.readAt == request.time;
+        allow delete: if isSelf(userId);
+      }
+
+      match /blocks/{blockedUserId} {
+        allow read: if isSelf(userId);
+      }
+
+      match /xpEvents/{eventId} {
+        allow read: if isSelf(userId);
+      }
+    }
+
+    // ---- Sources. Owners and staff only; everyone else reads the public copy -----------------
+
+    match /posts/{postId} {
+      allow get, list: if signedIn() && resource.data.userId == request.auth.uid;
+      allow get, list: if isStaff();
+
+      match /comments/{commentId} {
+        allow get, list: if signedIn() && resource.data.userId == request.auth.uid;
+        allow get, list: if isStaff();
+      }
+
+      // Lets the app show "you liked this". Counts come from the public copy.
+      match /reactions/{userId} {
+        allow get: if isSelf(userId);
+      }
+    }
+
+    match /organizations/{organizationId} {
+      allow get: if signedIn() && request.auth.uid in resource.data.memberIds;
+      allow get, list: if isStaff();
+    }
+
+    match /events/{eventId} {
+      allow get, list: if signedIn() &&
+        me().organizationId is string &&
+        resource.data.organizationId == me().organizationId;
+      allow get, list: if isStaff();
+    }
+
+    match /places/{placeId} {
+      allow get, list: if isStaff();
+    }
+
+    // ---- Staff ----------------------------------------------------------------------------
+
+    match /reports/{reportId} {
+      allow get, list: if isStaff();
+    }
+
+    match /moderationActions/{actionId} {
+      allow get, list: if isStaff();
+    }
+
+    match /stats/{document} {
+      allow get: if isStaff();
+    }
+
+    // Counts of visits, and mistakes in the app. Neither says who it was.
+    match /usage/{day} {
+      allow list: if isStaff() && pageOf(80);
+    }
+
+    match /crashes/{crashId} {
+      allow list: if isStaff() && pageOf(20);
+    }
+
+    // Everything else, including operations, rateLimits, deletionJobs, summaries and budgets.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

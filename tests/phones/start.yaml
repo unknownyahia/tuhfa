@@ -1,0 +1,11 @@
+# The app starts and shows Home. If this fails, nothing else is tried.
+appId: ${APP}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Where to (first|today|tonight).
+    timeout: 90000
+- extendedWaitUntil:
+    visible: .*Plenty of seats right now.*
+    timeout: 60000

@@ -1,0 +1,38 @@
+# Once a month GitHub opens one pull request per folder for newer libraries. Merge it when Checks is green.
+#
+# Large steps (a new first number) are not in it: they are planned work, like task P-04.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: [/, /functions, /mobile]
+    schedule:
+      interval: monthly
+    groups:
+      small-updates:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      # What a phone is built with moves together and by hand: task P-04. Checks cannot build a phone.
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: react-native
+      - dependency-name: react-native-geolocation-service
+      - dependency-name: react-native-image-picker
+      - dependency-name: react-native-maps
+      - dependency-name: react-native-safe-area-context
+      - dependency-name: react-native-screens
+      - dependency-name: react-native-svg
+      - dependency-name: '@react-native/*'
+      - dependency-name: '@react-native-async-storage/*'
+      - dependency-name: '@react-native-community/*'
+      # Its new minifier drops the brackets in "a ?? (a = b)". The page stays empty in every browser.
+      - dependency-name: webpack
+        versions: ['5.114.x']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      all-actions:
+        patterns: ['*']

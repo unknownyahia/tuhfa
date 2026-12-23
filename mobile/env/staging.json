@@ -1,0 +1,22 @@
+{
+  "name": "staging",
+  "firebase": {
+    "apiKey": "TODO",
+    "authDomain": "TODO",
+    "projectId": "TODO",
+    "storageBucket": "TODO",
+    "messagingSenderId": "TODO",
+    "appId": "TODO"
+  },
+  "functionsRegion": "me-central1",
+  "emulatorHost": null,
+  "webOrigin": "TODO",
+  "appStoreUrl": null,
+  "supportEmail": "TODO",
+  "map": {
+    "tileUrl": null,
+    "tileAttribution": "",
+    "androidKey": null
+  },
+  "appCheckSiteKey": null
+}

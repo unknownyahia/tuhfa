@@ -1,0 +1,6 @@
+<resources>
+    <color name="launcher_background">#C2185B</color>
+    <!-- The page and the mark, the same as `ground` and `accent` in src/ui/theme.ts. -->
+    <color name="launch_background">#FFFFFF</color>
+    <color name="launch_mark">#C2185B</color>
+</resources>

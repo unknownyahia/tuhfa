@@ -1,0 +1,22 @@
+{
+  "name": "demo",
+  "firebase": {
+    "apiKey": "demo",
+    "authDomain": "localhost",
+    "projectId": "demo-app",
+    "storageBucket": "demo-app.appspot.com",
+    "messagingSenderId": "0",
+    "appId": "demo"
+  },
+  "functionsRegion": "me-central1",
+  "emulatorHost": null,
+  "webOrigin": "https://unknownyahia.github.io/tuhfa",
+  "appStoreUrl": null,
+  "supportEmail": "support@example.test",
+  "map": {
+    "tileUrl": null,
+    "tileAttribution": "",
+    "androidKey": null
+  },
+  "appCheckSiteKey": null
+}

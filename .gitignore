@@ -1,0 +1,20 @@
+.DS_Store
+node_modules/
+
+# Made by commands, different on every computer
+mobile/src/config/env.generated.json
+mobile/dist/
+design/canvas/out/
+.firebase/
+.firebase.lan.json
+*.log
+
+# Secrets of the emulators. Real ones live in Secret Manager. functions/.env.<project-id> holds no secrets
+# and is committed.
+.secret.*
+functions/.env.local
+*.local
+tests/web/failures/
+
+# What the phone journeys looked like
+tests/phones/pictures/

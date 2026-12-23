@@ -1,0 +1,22 @@
+{
+  "name": "local",
+  "firebase": {
+    "apiKey": "demo",
+    "authDomain": "localhost",
+    "projectId": "demo-app",
+    "storageBucket": "demo-app.appspot.com",
+    "messagingSenderId": "0",
+    "appId": "demo"
+  },
+  "functionsRegion": "me-central1",
+  "emulatorHost": "127.0.0.1",
+  "webOrigin": "http://localhost:3000",
+  "appStoreUrl": null,
+  "supportEmail": "support@example.test",
+  "map": {
+    "tileUrl": null,
+    "tileAttribution": "",
+    "androidKey": null
+  },
+  "appCheckSiteKey": null
+}

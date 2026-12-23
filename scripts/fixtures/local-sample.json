@@ -1,0 +1,44 @@
+{
+  "note": "Invented places, people and events for the local emulators. Never load this into a real project.",
+  "people": [
+    { "key": "member", "email": "member@example.test", "username": "Noor", "role": "user" },
+    { "key": "guide", "email": "guide@example.test", "username": "Yousef", "role": "user" },
+    { "key": "private", "email": "private@example.test", "username": "Hessa", "role": "user", "privacyMode": true },
+    { "key": "organizer", "email": "organizer@example.test", "username": "Harbor House", "role": "organization" },
+    { "key": "moderator", "email": "moderator@example.test", "username": "Mariam", "role": "moderator" },
+    { "key": "admin", "email": "admin@example.test", "username": "Site Admin", "role": "admin" }
+  ],
+  "organization": { "name": "Harbor House", "owner": "organizer", "planLevel": "organization_premium", "verified": true },
+  "places": [
+    { "id": "sample-quiet-page", "en": "Quiet Page Cafe", "ar": "مقهى الصفحة الهادئة", "category": "coffee", "also": ["food"], "areaId": "msheireb", "lat": 25.2868, "lng": 51.5262, "tags": ["quiet", "wifi", "study"], "summaryEn": "Long tables, soft light and plenty of sockets.", "summaryAr": "طاولات طويلة وإضاءة هادئة ومقابس كثيرة.", "checked": true },
+    { "id": "sample-marina-roasters", "en": "Marina Roasters", "ar": "محمصة المارينا", "category": "coffee", "also": ["food"], "areaId": "lusail", "lat": 25.4181, "lng": 51.5219, "tags": ["espresso", "sea view"], "summaryEn": "Small-batch coffee beside the water.", "summaryAr": "قهوة محمصة بكميات صغيرة بجانب الماء.", "checked": true },
+    { "id": "sample-reading-hall", "en": "North Reading Hall", "ar": "قاعة القراءة الشمالية", "category": "study", "also": [], "areaId": "education-city", "lat": 25.3182, "lng": 51.4381, "tags": ["library", "quiet", "wifi"], "summaryEn": "A silent hall that stays open late in exam season.", "summaryAr": "قاعة صامتة تفتح حتى وقت متأخر في موسم الاختبارات.", "checked": true },
+    { "id": "sample-date-court", "en": "Date Court Sweets", "ar": "حلويات ساحة التمر", "category": "food", "also": [], "areaId": "al-sadd", "lat": 25.2822, "lng": 51.4968, "tags": ["dessert", "late night"], "summaryEn": "Warm date cake and karak until late.", "summaryAr": "كيك التمر الدافئ والكرك حتى وقت متأخر.", "checked": false },
+    { "id": "sample-shaded-loop", "en": "Shaded Loop", "ar": "الممشى المظلل", "category": "outdoors", "also": ["family"], "areaId": "aspire-zone", "lat": 25.2614, "lng": 51.4402, "tags": ["walking", "family", "stroller"], "summaryEn": "A flat two-kilometre loop with trees and water taps.", "summaryAr": "مسار مستوٍ بطول كيلومترين مع أشجار ومياه شرب.", "checked": true },
+    { "id": "sample-lantern-stage", "en": "Lantern Stage", "ar": "مسرح الفانوس", "category": "sights", "also": [], "areaId": "katara", "lat": 25.3602, "lng": 51.5263, "tags": ["culture", "music"], "summaryEn": "An open-air stage with free evenings on weekends.", "summaryAr": "مسرح مفتوح بأمسيات مجانية في عطلة نهاية الأسبوع.", "checked": true },
+    { "id": "sample-pearl-table", "en": "Pearl Family Table", "ar": "مائدة اللؤلؤة العائلية", "category": "food", "also": ["family"], "areaId": "the-pearl", "lat": 25.3691, "lng": 51.5512, "tags": ["family", "kids menu"], "summaryEn": "Big sharing plates and a play corner for children.", "summaryAr": "أطباق كبيرة للمشاركة وركن لعب للأطفال.", "checked": true },
+    { "id": "sample-old-pier", "en": "Old Pier", "ar": "الرصيف القديم", "category": "fishing", "also": ["outdoors"], "areaId": "al-wakrah", "lat": 25.1712, "lng": 51.6101, "tags": ["fishing", "sunset"], "summaryEn": "A calm pier for an evening with a rod.", "summaryAr": "رصيف هادئ لأمسية صيد.", "checked": true },
+    { "id": "sample-dune-camp", "en": "Dune Edge Camp", "ar": "مخيم حافة الكثبان", "category": "camping", "also": ["outdoors"], "areaId": "mesaieed", "lat": 24.8601, "lng": 51.4702, "tags": ["camping", "bonfire"], "summaryEn": "Flat ground for tents close to the dunes.", "summaryAr": "أرض مستوية للخيام بالقرب من الكثبان.", "checked": false },
+    { "id": "sample-bay-steps", "en": "Bay Steps", "ar": "درجات الخليج", "category": "outdoors", "also": ["sights"], "areaId": "west-bay", "lat": 25.3211, "lng": 51.5302, "tags": ["sea view", "sunset"], "summaryEn": "Wide steps by the water with the skyline behind you.", "summaryAr": "درجات واسعة بجانب الماء وخلفها أفق المدينة.", "checked": true }
+  ],
+  "updates": [
+    { "by": "member", "minutesAgo": 25, "categoryId": "study", "place": "sample-quiet-page", "title": "Plenty of seats right now", "text": "Half the long table is free and the wifi is quick." },
+    { "by": "guide", "minutesAgo": 70, "categoryId": "coffee", "place": "sample-marina-roasters", "title": "قهوة اليوم من إثيوبيا", "text": "حمصوها أمس، والمكان هادئ الآن." },
+    { "by": "guide", "minutesAgo": 180, "categoryId": "outdoors", "place": "sample-shaded-loop", "photo": "outdoors", "title": "Lovely breeze on the loop", "text": "Cool enough to walk now. The east side is quieter." },
+    { "by": "member", "minutesAgo": 300, "categoryId": "family", "area": "lusail", "title": "نافورة تعمل الآن للأطفال", "text": "النافورة قرب الممشى تعمل، والأطفال مستمتعون. أحضروا ملابس إضافية." },
+    { "by": "private", "minutesAgo": 420, "categoryId": "food", "place": "sample-date-court", "title": "Date cake is back", "text": "They only bake it in winter. Go before eight." },
+    { "by": "guide", "minutesAgo": 1500, "categoryId": "fishing", "place": "sample-old-pier", "title": "Good evening for hamour", "text": "Three catches in an hour near the end of the pier." },
+    { "by": "member", "minutesAgo": 2900, "categoryId": "sights", "area": "doha", "title": "Clear skyline tonight", "text": "No haze at all. The view from the water is worth the walk." }
+  ],
+  "comments": [
+    { "on": 0, "by": "guide", "text": "Thanks, heading there now." },
+    { "on": 0, "by": "private", "text": "Is the back room open?" },
+    { "on": 1, "by": "member", "text": "تستحق التجربة." }
+  ],
+  "likes": [[0, ["guide", "private", "moderator"]], [1, ["member"]], [2, ["member", "private"]]],
+  "events": [
+    { "title": "Harbor Night Market", "promoted": true, "titleAr": "سوق الميناء الليلي", "description": "Food stalls, crafts and live oud by the water.", "descriptionAr": "أكشاك طعام وحرف وعزف عود بجانب الماء.", "place": "sample-bay-steps", "day": 2, "from": "18:00", "to": "22:00" },
+    { "title": "Beginner Star Walk", "titleAr": "جولة النجوم للمبتدئين", "description": "Bring a torch and a jacket. Guides speak Arabic and English.", "descriptionAr": "أحضر مصباحًا وسترة. المرشدون يتحدثون العربية والإنجليزية.", "place": "sample-dune-camp", "day": 3, "from": "19:30", "to": "22:30" },
+    { "title": "Open Poetry Evening", "titleAr": "أمسية شعر مفتوحة", "description": "Read your own lines or a favourite, five minutes each.", "descriptionAr": "اقرأ أبياتك أو قصيدة تحبها، خمس دقائق لكل مشارك.", "place": "sample-lantern-stage", "day": 0, "from": "20:00", "to": "22:00" }
+  ]
+}

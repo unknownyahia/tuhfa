@@ -1,0 +1,40 @@
+/*
+ * The few things react-native-web cannot say: typefaces, the focus ring, and the map's markers.
+ * Everything else is styled in the components.
+ */
+
+/* Arabic and Latin only. The browser downloads just the scripts and weights a page uses. */
+@font-face { font-family: 'Kufam'; font-display: swap; font-weight: 600; src: url('@fontsource/kufam/files/kufam-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Kufam'; font-display: swap; font-weight: 700; src: url('@fontsource/kufam/files/kufam-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Kufam'; font-display: swap; font-weight: 600; src: url('@fontsource/kufam/files/kufam-arabic-600-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0897-08FF, U+200C-200E, U+2010-2011, U+204F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'Kufam'; font-display: swap; font-weight: 700; src: url('@fontsource/kufam/files/kufam-arabic-700-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0897-08FF, U+200C-200E, U+2010-2011, U+204F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-display: swap; font-weight: 400; src: url('@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-display: swap; font-weight: 500; src: url('@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-display: swap; font-weight: 600; src: url('@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-display: swap; font-weight: 400; src: url('@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0897-08FF, U+200C-200E, U+2010-2011, U+204F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-display: swap; font-weight: 500; src: url('@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0897-08FF, U+200C-200E, U+2010-2011, U+204F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'IBM Plex Sans Arabic'; font-display: swap; font-weight: 600; src: url('@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0897-08FF, U+200C-200E, U+2010-2011, U+204F, U+FB50-FDFF, U+FE70-FEFC; }
+
+/* Seen by people who use a keyboard, not by those who tap. */
+:root { --focus: #0e6b75; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible { outline-offset: 6px; border-radius: 10px; }
+input[data-boxed]:focus-visible, textarea[data-boxed]:focus-visible { outline: none; }
+@media (prefers-color-scheme: dark) { :root { --focus: #7ccfcf; } }
+
+/* Text boxes grow with what is written in them. */
+textarea { field-sizing: content; }
+
+/* The map */
+.results-map .leaflet-container { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+.results-map .leaflet-container .leaflet-control-attribution { background: rgba(255, 255, 255, 0.9); border-radius: 8px; color: #50686a; font-size: 12px; line-height: 24px; margin: 0 16px 10px; padding: 0 8px; }
+.results-map .leaflet-container .leaflet-control-attribution a { color: inherit; display: inline-block; min-height: 24px; }
+@media (prefers-color-scheme: dark) { .results-map .leaflet-container .leaflet-control-attribution { background: rgba(24, 59, 70, 0.92); color: #c6d8d6; } }
+.pin { display: block; }
+.pin-room { align-items: center; display: flex !important; justify-content: center; }
+.pin svg { display: block; filter: drop-shadow(0 3px 5px rgba(11, 55, 63, 0.28)); position: relative; }
+.pin-name { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+.pin-small { border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(11, 55, 63, 0.3); box-sizing: border-box; display: block; height: 14px; width: 14px; }
+.pin-glow span { background: radial-gradient(circle, currentColor 30%, transparent 70%); border-radius: 50%; display: block; height: 100%; width: 100%; }
+.pin-you { border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 8px rgba(14, 107, 117, 0.22); box-sizing: border-box; display: block; height: 22px; width: 22px; }
+.area-name span { font-weight: 500; position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }

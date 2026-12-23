@@ -1,0 +1,61 @@
+# Somebody opens the app for the first time. An iPhone reads a whole row as one sentence, so what is inside a row
+# is looked for with .* around it.
+appId: ${APP}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: .*Plenty of seats right now.*
+    timeout: 60000
+- takeScreenshot: 1-home
+- scrollUntilVisible:
+    element: Worth the trip
+- takeScreenshot: 2-home-below
+
+- tapOn: Explore
+- tapOn: Search
+- inputText: quiet cofee
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: Quiet Page Cafe.*
+    timeout: 30000
+- takeScreenshot: 3-search
+
+- tapOn: Map, .*
+- extendedWaitUntil:
+    visible: List
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 6000
+- takeScreenshot: 4-map
+- tapOn: List
+
+# The place and not the update about it: after its name comes the Arabic one. In the middle, away from the button "Map".
+- scrollUntilVisible:
+    element: Quiet Page Cafe(,? مقهى.*)?
+    centerElement: true
+- tapOn: Quiet Page Cafe(,? مقهى.*)?
+- extendedWaitUntil:
+    visible: Directions
+    timeout: 20000
+- takeScreenshot: 5-place
+
+# Saving asks who this is. "Look around first" leads back to where they were.
+- tapOn: "Save: Quiet Page Cafe"
+- extendedWaitUntil:
+    visible: Welcome back
+    timeout: 20000
+- tapOn: Look around first
+- extendedWaitUntil:
+    visible: Directions
+    timeout: 20000
+- scrollUntilVisible:
+    element: .*Plenty of seats right now.*
+- takeScreenshot: 6-place-below
+- scrollUntilVisible:
+    element: Back
+    direction: UP
+- tapOn: Back
+- extendedWaitUntil:
+    visible: Search
+    timeout: 20000

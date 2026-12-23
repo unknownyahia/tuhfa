@@ -1,0 +1,154 @@
+# Builds the Android and iPhone apps on GitHub's computers, which have the Android SDK and Xcode. The apps for the local
+# backend are then started on simulated phones, for the journeys in tests/phones. Look at the pictures they leave.
+# Start it by hand: Actions > Phone apps > Run workflow. The Android file can be installed on a phone.
+name: Phone apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Which Firebase project the apps use
+        type: choice
+        options: [local, staging, production]
+        default: local
+      only:
+        description: Build only one of them. In a private repository the Mac costs ten times as much as Linux
+        type: choice
+        options: [both, android, ios]
+        default: both
+
+permissions:
+  contents: read
+
+env:
+  MAESTRO: https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.14.0/maestro.zip
+
+jobs:
+  android:
+    if: inputs.only != 'ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm --prefix mobile ci
+      - run: node scripts/set-env.cjs ${{ inputs.environment }}
+      # For phones and for the emulator. Signed with the debug key: good for trying it out, refused by Google Play.
+      - run: ./gradlew assembleRelease --console=plain -PreactNativeArchitectures=arm64-v8a,x86_64 -PbuildNumber=${{ github.run_number }}
+        working-directory: mobile/android
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-${{ inputs.environment }}
+          path: mobile/android/app/build/outputs/apk/release/*.apk
+
+  # On a computer of its own: after a build there is no room left for an emulator.
+  android-journeys:
+    if: inputs.environment == 'local'
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/download-artifact@v7
+        with:
+          name: android-local
+          path: app
+      - run: npm ci && npm --prefix functions ci
+      - run: curl -fsSL -o /tmp/maestro.zip $MAESTRO && unzip -q /tmp/maestro.zip -d ~ && mv ~/maestro ~/.maestro
+      # The emulator starts only with 7.2 GB free. These two come with GitHub's computer, and nothing here uses them.
+      - run: sudo rm -rf /usr/share/dotnet /opt/hostedtoolcache/CodeQL && df -h /
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 2560M
+          disk-size: 3072M
+          disable-animations: true
+          emulator-boot-timeout: 300
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-metrics
+          script: |
+            adb install -r app/app-release.apk
+            npm run test:phones || (adb logcat -d -t 6000 > app/device.log; exit 1)
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-pictures
+          path: |
+            tests/phones/pictures
+            app/device.log
+
+  ios:
+    if: inputs.only != 'android'
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm --prefix mobile ci
+      - run: node scripts/set-env.cjs ${{ inputs.environment }}
+      - run: bundle install && bundle exec pod install --project-directory=ios
+        working-directory: mobile
+      # For the simulator, so it needs no Apple account. A build for phones needs signing: docs/START_HERE.md.
+      - name: Build
+        working-directory: mobile/ios
+        run: |
+          xcodebuild build -workspace App.xcworkspace -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > build.log 2>&1 ||
+            { grep -E "error:|\*\* BUILD|following build commands failed" -A4 build.log | head -200; exit 1; }
+          tail -2 build.log
+          # In a tar file, because GitHub's own packing forgets which file is the program.
+          tar -czf App.tar.gz -C build/Build/Products/Release-iphonesimulator $(cd build/Build/Products/Release-iphonesimulator && ls -d *.app)
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios-simulator-${{ inputs.environment }}
+          path: |
+            mobile/ios/App.tar.gz
+            mobile/ios/build.log
+      - name: Start it on a simulated iPhone
+        if: inputs.environment == 'local'
+        run: |
+          xcrun simctl boot $(xcrun simctl list devices available | grep -E "iPhone 17 \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          npm ci && npm --prefix functions ci
+          curl -fsSL -o /tmp/maestro.zip $MAESTRO && unzip -q /tmp/maestro.zip -d ~ && mv ~/maestro ~/.maestro
+          xcrun simctl bootstatus booted -b
+          xcrun simctl install booted mobile/ios/build/Build/Products/Release-iphonesimulator/App.app
+      - if: inputs.environment == 'local'
+        run: npm run test:phones
+      - if: always() && inputs.environment == 'local'
+        run: xcrun simctl spawn booted log show --last 15m --style compact --predicate 'process == "App"' > device.log 2>&1 || true
+      - uses: actions/upload-artifact@v7
+        if: always() && inputs.environment == 'local'
+        with:
+          name: ios-pictures
+          path: |
+            tests/phones/pictures
+            device.log

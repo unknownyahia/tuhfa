@@ -1,0 +1,85 @@
+# Tuhfa · تحفة
+
+[![Checks](https://github.com/unknownyahia/tuhfa/actions/workflows/checks.yml/badge.svg)](https://github.com/unknownyahia/tuhfa/actions/workflows/checks.yml)
+
+**Qatar’s gems, as locals know them.** A city guide with places, events and fresh updates from people who are there. One code base for iPhone, Android and the web, in English and in Arabic.
+
+### [Try it in your browser](https://unknownyahia.github.io/tuhfa/)
+
+Nothing to install and no account. Search, share an update, then look at it as a guest, an organizer or a moderator. What you do stays in your tab.
+
+![Two phones side by side, one in English by day and one in Arabic at night: a search with a typo, the map, a place, and an update that is shared and shows up at once](docs/tour.gif)
+
+<sub>The real app, filmed by [a script](design/tour.cjs). The places in it are made up.</sub>
+
+## What it does
+
+- **It finds things the way people ask.** "quiet cofee in Lusail" and "مقهى هادئ في لوسيل" lead to the same answer. When nothing fits, it tries the next best thing and says what it changed.
+- **It shows what is fresh.** Someone shares two lines about where they are. The ring around their letter empties within a day.
+- **It asks for nothing first.** Search, map, directions and sharing work without an account. Your position stays on your phone.
+- **It has every side of a real product.** Organizers with plans and limited slots. Staff with reports, a log of decisions and second looks. An inbox. "Download my data" and "Delete my account" that really do.
+- **Both languages are equal.** Every page in English and in Arabic, from right to left, by day and by night, on a phone and on a wide screen.
+
+![The same app in a wide browser and on phones, in both languages, by day and by night](docs/overview.jpg)
+
+## How it is built
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-night.png">
+  <img alt="How Tuhfa is built. One app calls Cloud Functions. They write a private source and a public copy in one transaction. The public copy arrives live in every open app." src="docs/architecture.png">
+</picture>
+
+**The one idea: everything people publish exists twice**, as a private source and as a public copy that holds only what everyone may see. The app reads copies and never writes one. A function checks each change and writes both in one transaction, or neither. So hiding something takes it away for everyone at once, with its photo, its comments and every list it was in, and there is no private field that a page could forget to leave out.
+
+[The design in one reading](docs/PROJECT_DESIGN.md) has the rules that must stay true, and the test that proves each.
+
+## Worth a look
+
+- **The demo has no server.** The backend's own functions run in your tab, on [a small Firestore in memory](mobile/demo/database.cjs). [A test](tests/demo.emulator.test.cjs) fills that one and the real emulator with the same town, and compares every document.
+- **A lost answer does not publish twice.** A phone can lose its connection after the work is done and before the answer comes. Whatever creates something carries an id, and a repeat gets [the first answer](functions/src/store.js).
+- **Search without a search service.** Typos, two languages and Arabic spelling, [on the device](mobile/src/shared/search.ts). Measured on 4,064 real places in Qatar: 99% are found by name, and after a typo 98% in English and 83% in Arabic. [How it works](docs/specs/DISCOVERY.md).
+- **Photos forget where they were taken.** Each one is [drawn again from its pixels](functions/src/photos.js), so place, time and camera never reach anyone.
+- **The tests are tested.** [One command](scripts/measure/mutations.cjs) breaks 43 promises in the code, one at a time, and a test has to notice each.
+- **Mistakes are kept.** [Every one](docs/PROBLEMS.md) with why it happened, why nobody noticed, and a guard that was seen failing. [Every choice](docs/DECISIONS.md) with its why and its why not.
+
+**Made with** React Native 0.81 and React Native Web, TypeScript, Cloud Functions on Node 22, Firestore, Storage and Authentication. Tested with the Firebase emulators, Playwright, axe and Maestro.
+
+## Run it
+
+On a Mac or Linux computer with Node 22, Java 21, Git and Chrome. No Firebase account and no keys.
+
+```sh
+npm run setup      # once: checks the computer and installs everything
+npm run local      # backend, sample data and website, then open http://localhost:3000
+```
+
+Sign in as `member@example.test` with the password `local-only`.
+
+| Command | What it does |
+| --- | --- |
+| `npm run demo` | the demo, on your own computer |
+| `npm run verify` | every check: types, rules, functions, both phone apps, journeys in Chrome, accessibility, search, size |
+| `npm run ios`, `npm run android` | the phone apps. [START_HERE](docs/START_HERE.md#5-run-it-on-a-phone) says what they need |
+
+| Folder | What is in it |
+| --- | --- |
+| `mobile/` | The app. `src/features` holds the screens, `src/ui` the design system, `src/shared` what app and backend agree on, `demo` the browser demo |
+| `functions/` | The backend: every write, the nightly jobs, account deletion |
+| `tests/` | Rules, functions, phones, journeys, accessibility. [What each one proves](tests/README.md) |
+| `design/` | The drawings, the map, the film and the diagram above, as code |
+| `docs/` | [Start here](docs/START_HERE.md), [the design](docs/PROJECT_DESIGN.md), [the specs](docs/specs), [what is left](docs/PRODUCTION_ROADMAP.md) |
+
+## Where it stands
+
+A personal project. It runs whole on one computer and in the demo. Not proven yet:
+
+- **On a real phone.** The iPhone and Android apps are built on GitHub. On simulated phones every page, the search, the map and signing in work. Sharing an update and the last repairs were only tried at the desk, and nobody has held the apps in a hand.
+- **On a server.** Everything is ready for one, and there is none. It is not in the stores.
+- **With real places.** The ones you see are samples.
+- **The Arabic.** It was written with AI, and no native editor has read it.
+
+## Whose is what
+
+By [unknownyahia](https://github.com/unknownyahia), built with [Claude Code](https://claude.com/claude-code). [AGENTS.md](AGENTS.md) is what the agent reads first.
+
+The code and the drawings have no open licence, so all rights stay with their owner. The fonts are under the SIL Open Font License. The coast on the map is © OpenStreetMap contributors. [mobile/assets](mobile/assets/README.md) and [tests/fixtures](tests/fixtures/README.md) have the details.

@@ -1,0 +1,86 @@
+# Somebody with an account shares what they found.
+appId: ${APP}
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: Where to (first|today|tonight).
+    timeout: 60000
+- tapOn: Post
+- extendedWaitUntil:
+    visible: Sign in to share an update
+    timeout: 20000
+- takeScreenshot: 1-asks-to-sign-in
+- tapOn: Sign in
+- tapOn: Email
+- inputText: member@example.test
+- tapOn: Password
+- inputText: local-only
+- takeScreenshot: 2-sign-in
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: What did you find.
+    timeout: 60000
+
+- tapOn: Title
+- inputText: Window table is free
+- tapOn: What should people know.
+- inputText: By the shelf with the maps. Quick wifi.
+- takeScreenshot: 3-writing
+- scrollUntilVisible:
+    element: Where is this.
+- tapOn: Where is this.
+- inputText: Quiet
+- extendedWaitUntil:
+    visible: Quiet Page Cafe.*
+    timeout: 20000
+- takeScreenshot: 4-choosing-the-place
+- tapOn: Quiet Page Cafe.*
+- takeScreenshot: 5-ready
+- tapOn: Publish
+- extendedWaitUntil:
+    visible: Your update is out
+    timeout: 60000
+- takeScreenshot: 6-published
+- tapOn: See your update
+- extendedWaitUntil:
+    visible: .*Window table is free.*
+    timeout: 20000
+- takeScreenshot: 7-the-update
+
+# What someone writes stays above the keyboard, at the end of a page and in a sheet.
+- tapOn: Write a comment
+- inputText: The big one by the window
+- takeScreenshot: 8-commenting
+- tapOn: Send
+- extendedWaitUntil:
+    visible: 1 comment
+    timeout: 30000
+- tapOn: Edit
+- extendedWaitUntil:
+    visible: Close
+    timeout: 20000
+- tapOn: What should people know.
+- takeScreenshot: 9-editing
+- tapOn: Close
+- tapOn: Back
+- tapOn: Home
+- extendedWaitUntil:
+    visible: .*Window table is free.*
+    timeout: 30000
+- takeScreenshot: 10-on-home
+
+- tapOn: Profile
+- extendedWaitUntil:
+    visible: Noor
+    timeout: 20000
+- takeScreenshot: 11-profile
+- tapOn: Account and privacy
+- takeScreenshot: 12-settings
+- scrollUntilVisible:
+    element: Sign out
+- tapOn: Sign out
+- extendedWaitUntil:
+    visible: Where to (first|today|tonight).
+    timeout: 30000

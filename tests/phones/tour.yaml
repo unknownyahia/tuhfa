@@ -1,0 +1,38 @@
+# Every page, opened by its link, in the language and with the look that the test chose. Look at the pictures.
+appId: ${APP}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Where to (first|today|tonight).
+    timeout: 90000
+- openLink: ${SCHEME}://settings
+- tapOn: ${LANGUAGE}
+- extendedWaitUntil:
+    visible: ${SETTINGS}
+    timeout: 20000
+- takeScreenshot: settings
+- openLink: ${SCHEME}://home
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: home
+- openLink: ${SCHEME}://explore
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: explore
+- openLink: ${SCHEME}://places/sample-lantern-stage
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: place
+- openLink: ${SCHEME}://sign-in
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: sign-in
+- openLink: ${SCHEME}://register
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: register
+- openLink: ${SCHEME}://how-it-works
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: how-it-works
+- openLink: ${SCHEME}://help
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: help
+- openLink: ${SCHEME}://places/there-is-no-such-place
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: gone

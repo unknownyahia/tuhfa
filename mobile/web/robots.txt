@@ -1,0 +1,2 @@
+User-agent: *
+<%= isPublic ? 'Disallow: /staff\nDisallow: /organizer\nDisallow: /settings' : 'Disallow: /' %>
