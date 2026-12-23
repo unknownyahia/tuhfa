@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -53,8 +53,21 @@ jobs:
       - run: npm ci && npm --prefix functions ci && npm --prefix mobile ci
       # Builds it and uses it, so that a broken demo is not put online.
       - run: npm run test:demo
+      # With a name of its own for each try. "Run again" keeps what the last try has stored, and two of one name fail.
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: demo-${{ github.run_attempt }}
           path: mobile/dist
       - id: pages
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: demo-${{ github.run_attempt }}
+      # Sometimes GitHub cannot find, for a moment, what it has just stored. So once more, a minute later.
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 60
+      - id: again
+        if: steps.pages.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: demo-${{ github.run_attempt }}
