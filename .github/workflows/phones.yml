@@ -97,7 +97,13 @@ jobs:
           disable-animations: true
           emulator-boot-timeout: 300
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-metrics
+          # When the computer is slow, Android puts "Pixel Launcher isn't responding" on top of our app. So it may not show
+          # such boxes, which counts from its next change of colours, and the launcher starts again, in case one is there.
           script: |
+            adb shell settings put global hide_error_dialogs 1
+            adb shell cmd uimode night yes
+            adb shell cmd uimode night no
+            adb shell am force-stop com.google.android.apps.nexuslauncher
             adb install -r app/app-release.apk
             npm run test:phones || (adb logcat -d -t 6000 > app/device.log; exit 1)
       - uses: actions/upload-artifact@v7
