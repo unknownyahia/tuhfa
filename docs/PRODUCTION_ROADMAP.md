@@ -17,14 +17,14 @@ If people are to use it one day, this is the way there. [TASKS.md](TASKS.md) has
 | Photos, points, leaderboard, area summaries. Switched off | the same |
 | Staff page: reports, decisions, numbers with goals, crashes, switches, team | the same |
 | One command each to start, test, deploy, import places, load-check | used while building it |
-| The iPhone and the Android app: they build and start, and people find a place and sign in | every page on a stand-in for a phone with every change, journeys on a simulated iPhone 17 and Pixel 7 |
+| The iPhone and the Android app: they build and start, and people find a place, sign in, share an update, comment on it and change it | every page on a stand-in for a phone with every change, six journeys on a simulated iPhone 17 and Pixel 7 |
 | The demo: the whole of it in one browser tab | the same town in the real emulator and in the tab, and two journeys |
 
 ## Not yet
 
 | | Task |
 | --- | --- |
-| No simulated phone has shown the last repairs, nor an update shared from beginning to end | P-05 |
+| No simulated iPhone has shown the last two repairs | P-05 |
 | Nobody has held the phone apps in a hand | P-02 |
 | Nothing runs on a server | S-01, S-02 |
 | No real places are published | C-01 |

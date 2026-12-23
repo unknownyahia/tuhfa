@@ -41,8 +41,13 @@ Nothing to install and no account. Search, share an update, then look at it as a
 - **A lost answer does not publish twice.** A phone can lose its connection after the work is done and before the answer comes. Whatever creates something carries an id, and a repeat gets [the first answer](functions/src/store.js).
 - **Search without a search service.** Typos, two languages and Arabic spelling, [on the device](mobile/src/shared/search.ts). Measured on 4,064 real places in Qatar: 99% are found by name, and after a typo 98% in English and 83% in Arabic. [How it works](docs/specs/DISCOVERY.md).
 - **Photos forget where they were taken.** Each one is [drawn again from its pixels](functions/src/photos.js), so place, time and camera never reach anyone.
+- **Both phone apps are tried on simulated phones.** GitHub's computers build them and start them on an iPhone 17 and a Pixel 7. [Six journeys](tests/phones) find a place, share an update and open the main pages, in both languages, at night and with the largest letters.
 - **The tests are tested.** [One command](scripts/measure/mutations.cjs) breaks 43 promises in the code, one at a time, and a test has to notice each.
 - **Mistakes are kept.** [Every one](docs/PROBLEMS.md) with why it happened, why nobody noticed, and a guard that was seen failing. [Every choice](docs/DECISIONS.md) with its why and its why not.
+
+![The iPhone app and the Android app: Home, choosing a place while the keyboard is open, a cafe in Arabic, a fort at night in Arabic, the map, and an update that was just shared](docs/phones.jpg)
+
+<sub>Three screens of the iPhone app and three of the Android app, as the journeys left them.</sub>
 
 **Made with** React Native 0.81 and React Native Web, TypeScript, Cloud Functions on Node 22, Firestore, Storage and Authentication. Tested with the Firebase emulators, Playwright, axe and Maestro.
 
@@ -75,7 +80,7 @@ Sign in as `member@example.test` with the password `local-only`.
 
 A personal project. It runs whole on one computer and in the demo. Not proven yet:
 
-- **On a real phone.** The iPhone and Android apps are built on GitHub. On simulated phones every page, the search, the map and signing in work. Sharing an update and the last repairs were only tried at the desk, and nobody has held the apps in a hand.
+- **On a real phone.** On simulated phones the Android app passes all six journeys. The iPhone app passed five, and stopped near the end of the sixth, at a mistake that is repaired and [waits for its second try](docs/TASKS.md#p-05-the-last-journey-on-an-iphone). Nobody has held them in a hand yet.
 - **On a server.** Everything is ready for one, and there is none. It is not in the stores.
 - **With real places.** The ones you see are samples.
 - **The Arabic.** It was written with AI, and no native editor has read it.

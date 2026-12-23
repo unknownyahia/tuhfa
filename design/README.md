@@ -6,7 +6,7 @@
 - **`map/`**: how the coast of Qatar was made from OpenStreetMap. The script says how to run it.
 - **The architecture**: `node design/architecture.mjs` draws `docs/architecture.png` and its night version. It counts the functions, the promises and the names in the code. The same drawing, with every box and arrow to move by hand, is [a canvas](https://claude.ai/artifact/WYNt3YTXhQGJoifvGR2UEw), private to its owner like the first one.
 - **The walk in the README**: `npm run env -- demo && npm run web:build && node design/tour.cjs` films it again.
-- **The picture in the README**: with `npm run local` running, `node design/overview.cjs` takes it again.
+- **The pictures in the README**: with `npm run local` running, `node design/overview.cjs` takes the first one again. The one of the phone apps is made from what `npm run test:phones` leaves: `node design/phones.cjs`.
 - The app icon is `mobile/assets/icon.svg`. `python3 scripts/build-icons.py` makes every size.
 
 All drawings were made for this project. The fonts and the coast have licences: [mobile/assets/README.md](../mobile/assets/README.md).

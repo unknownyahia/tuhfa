@@ -1,7 +1,7 @@
 # Builds the Android and iPhone apps on GitHub's computers, which have the Android SDK and Xcode, and starts them on
-# simulated phones, for the journeys in tests/phones: with every change of the app on main. They leave pictures: look at
-# them. By hand, also for staging or production: Actions > Phone apps > Run workflow. The Android file can be installed
-# on a phone.
+# simulated phones, for the journeys in tests/phones. Look at the pictures they leave.
+# Android by itself, when a change of the app is on main. Both by hand, also for staging or production: Actions > Phone
+# apps > Run workflow. The Android file can be installed on a phone.
 name: Phone apps
 
 on:
@@ -108,8 +108,9 @@ jobs:
             tests/phones/pictures
             app/device.log
 
+  # Only by hand. GitHub does not always have a Mac to spare, and calls that a failure.
   ios:
-    if: inputs.only != 'android'
+    if: github.event_name == 'workflow_dispatch' && inputs.only != 'android'
     runs-on: macos-26
     timeout-minutes: 90
     steps:
