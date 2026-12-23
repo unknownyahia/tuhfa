@@ -157,6 +157,13 @@ Going against a decision is fine, when its "look again" has come true or you kno
 
 ## About the build
 
+### The code is under the MIT licence
+
+23 December 2026.
+**Why.** The project is here to be looked at. Whoever learns something from it may use it, and MIT asks for one thing in return: the name stays.
+**Instead of.** No licence: people may read, and nothing else. The GPL: whoever takes a small part has to open all of theirs.
+**Look again when.** Tuhfa becomes a business. What somebody has taken until then stays theirs to use.
+
 ### The public repository begins with the finished project
 
 23 December 2026.

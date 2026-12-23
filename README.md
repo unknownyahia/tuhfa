@@ -24,10 +24,12 @@ Nothing to install and no account. Search, share an update, then look at it as a
 
 ## How it is built
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-night.png">
   <img alt="How Tuhfa is built. One app calls Cloud Functions. They write a private source and a public copy in one transaction. The public copy arrives live in every open app." src="docs/architecture.png">
 </picture>
+</p>
 
 **The one idea: everything people publish exists twice**, as a private source and as a public copy that holds only what everyone may see. The app reads copies and never writes one. A function checks each change and writes both in one transaction, or neither. So hiding something takes it away for everyone at once, with its photo, its comments and every list it was in, and there is no private field that a page could forget to leave out.
 
@@ -80,6 +82,6 @@ A personal project. It runs whole on one computer and in the demo. Not proven ye
 
 ## Whose is what
 
-By [unknownyahia](https://github.com/unknownyahia), built with [Claude Code](https://claude.com/claude-code). [AGENTS.md](AGENTS.md) is what the agent reads first.
+By [Yahia Zagad](https://github.com/unknownyahia), built with [Claude Code](https://claude.com/claude-code). [AGENTS.md](AGENTS.md) is what the agent reads first.
 
-The code and the drawings have no open licence, so all rights stay with their owner. The fonts are under the SIL Open Font License. The coast on the map is © OpenStreetMap contributors. [mobile/assets](mobile/assets/README.md) and [tests/fixtures](tests/fixtures/README.md) have the details.
+The code and the drawings are under the [MIT licence](LICENSE): use them, and keep the name. The fonts are under the SIL Open Font License, and the coast on the map is © OpenStreetMap contributors. [mobile/assets](mobile/assets/README.md) and [tests/fixtures](tests/fixtures/README.md) have the details.

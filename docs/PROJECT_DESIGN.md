@@ -10,10 +10,12 @@ This page explains the whole in one reading. The details live in the specs: [dat
 
 The app never writes something other people see. It asks a function, and the function checks and writes both places in one transaction, or neither. The sources are `posts`, `events` and `places`, and the copies are `discoverableItems`.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="architecture-night.png">
   <img alt="How Tuhfa is built. One app calls Cloud Functions. They write a private source and a public copy in one transaction. The public copy arrives live in every open app." src="architecture.png">
 </picture>
+</p>
 
 ## The parts
 
