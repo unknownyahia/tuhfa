@@ -25,7 +25,7 @@ The app never writes something other people see. It asks a function, and the fun
 | Screens | [mobile/src/features](../mobile/src/features) | One folder for each part of the product. The same screens on phones and on the web. A file ending in `.web` exists only where a browser needs other code |
 | Design system | [mobile/src/ui](../mobile/src/ui) | Colours for day and night, type, buttons, sheets. All text goes through [T.tsx](../mobile/src/ui/T.tsx), which knows both languages |
 | Words | [mobile/src/i18n/copy.ts](../mobile/src/i18n/copy.ts) | Every sentence, in both languages. A missing one fails the build |
-| Calls | [mobile/src/repositories/apiClient.ts](../mobile/src/repositories/apiClient.ts) | The only way to the backend. Repeats a call that got no answer, with the same request id |
+| Calls | [mobile/src/repositories/apiClient.ts](../mobile/src/repositories/apiClient.ts) | The only way to the backend. Repeats a call that got no answer, with the same request id, and takes the first answer that comes |
 | Functions | [functions/src/endpoints.js](../functions/src/endpoints.js) | The list of everything the backend offers. The work is in the files next to it |
 | Public copies | [functions/src/publicItems.js](../functions/src/publicItems.js) | Builds a copy from its source. The functions, the import, the nightly repair and `npm run rebuild` all use it |
 | Rules | [firestore.rules](../firestore.rules), [storage.rules](../storage.rules) | What a client may read, and the few things it may write |

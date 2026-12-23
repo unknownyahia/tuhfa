@@ -213,6 +213,16 @@ for (const [platform, name] of Object.entries(PHONES)) {
   });
 }
 
+// It takes 16 seconds, and the JavaScript is the same on both phones. So one of them is enough.
+test('iPhone: an answer that comes late still counts', async (t) => {
+  const phone = await open(t, 'ios');
+  // The app asks again after 15 seconds, and once more after that.
+  phone.slow('bootstrapAccount', 16_000);
+  await signIn(phone, 'member@example.test');
+  phone.open('post');
+  await phone.see('What did you find?');
+});
+
 // The stand-in draws no letters. These two look whether each phone gets its own way to keep them whole: on an iPhone every
 // text has to have it, and on Android every theme, of which there is one for each launch screen.
 test('iPhone: Arabic letters have room at both ends of a text', async (t) => {

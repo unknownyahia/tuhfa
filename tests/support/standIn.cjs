@@ -71,6 +71,7 @@ function start({ code, platform, stored = {}, link = null, inFlight = false, pho
   let movedTo = 0;
   let isOver = false;
   let isInFlight = inFlight;
+  const slow = new Map();
 
   const tell = (module, method, ...args) => !isOver && bridge.callFunctionReturnFlushedQueue(module, method, args);
   const shout = (name, value) => tell('RCTDeviceEventEmitter', 'emit', name, value);
@@ -135,6 +136,7 @@ function start({ code, platform, stored = {}, link = null, inFlight = false, pho
       const body = data.blob ? bytesOf(data.blob) : data.string || undefined;
       // Only the Android emulator knows this address of the computer it runs on.
       const answer = isFile ? new Response(photo) : await fetch(url.replace('10.0.2.2', '127.0.0.1'), { method, headers, body, signal: stop.signal });
+      for (const [part, ms] of slow) if (url.includes(part)) await wait(ms, null, { ref: false });
       // Android says nothing about a file before it hands it over.
       if (!isFile || platform === 'ios') soon(() => shout('didReceiveNetworkResponse', [id, answer.status, Object.fromEntries(answer.headers), url]));
       // Only text arrives piece by piece. Everything else comes as a whole.
@@ -328,6 +330,8 @@ function start({ code, platform, stored = {}, link = null, inFlight = false, pho
       isInFlight = isOn;
       if (isOn) requests.forEach((request) => request.abort());
     },
+    /** From now on every answer from an address with this in it takes so long. */
+    slow: (part, ms) => void slow.set(part, ms),
     /** What the app has kept on this phone, for the next time it starts. */
     kept: () => Object.fromEntries(memory),
     /** Switches it off. It fails when something went wrong on the way that nobody looked at. */

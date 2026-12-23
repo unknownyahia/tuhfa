@@ -14,8 +14,9 @@ import {
  * The only way the app calls the backend.
  *
  * A call that gets no answer in time is repeated. That is safe because the request, including
- * its requestId, is the same each time and the backend does the work once. If every attempt
- * fails the caller still holds the request and can offer "Try again" with the same id.
+ * its requestId, is the same each time and the backend does the work once. So the first answer
+ * counts, whichever attempt it belongs to: on a slow connection an early one may still come. If
+ * every attempt fails the caller still holds the request and can offer "Try again" with the same id.
  */
 
 const ATTEMPT_TIMEOUT_MS = 15_000;
@@ -49,10 +50,6 @@ export function createRequestId(): string {
 type CallableError = { code?: unknown; details?: Partial<ErrorDetails> | null };
 
 function toApiError(error: unknown): { error: ApiError; retry: boolean } {
-  if (error instanceof ApiError) {
-    return { error, retry: error.reason === 'offline' };
-  }
-
   const { code, details } = (typeof error === 'object' && error !== null ? error : {}) as CallableError;
   const reason = ERROR_REASONS.find((known) => known === details?.reason);
   if (reason) {
@@ -68,41 +65,54 @@ function toApiError(error: unknown): { error: ApiError; retry: boolean } {
   return { error: new ApiError(retry ? 'offline' : 'unexpected'), retry };
 }
 
-function wait(ms: number) {
-  return new Promise<void>((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
-
-/** For what may be lost but must not be done twice. Everything else goes through `callApi`. */
+/** Asks once. On its own for what may be lost but must not be done twice. Everything else goes through `callApi`. */
 export async function callApiOnce<N extends ApiName>(name: N, request: ApiRequest<N>): Promise<ApiResponse<N>> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new ApiError('offline')), ATTEMPT_TIMEOUT_MS);
-  });
-
-  try {
-    const call = httpsCallable<ApiRequest<N>, ApiResponse<N>>(functions, name);
-    const result = await Promise.race([call(request), timeout]);
-    return result.data;
-  } finally {
-    clearTimeout(timer);
-  }
+  const { data } = await httpsCallable<ApiRequest<N>, ApiResponse<N>>(functions, name)(request);
+  return data;
 }
 
-export async function callApi<N extends ApiName>(
-  name: N,
-  request: ApiRequest<N>
-): Promise<ApiResponse<N>> {
-  for (let index = 0; ; index += 1) {
-    try {
-      return await callApiOnce(name, request);
-    } catch (caught) {
-      const { error, retry } = toApiError(caught);
-      if (!retry || index >= RETRY_DELAYS_MS.length) {
-        throw error;
-      }
-      await wait(RETRY_DELAYS_MS[index]);
+export function callApi<N extends ApiName>(name: N, request: ApiRequest<N>): Promise<ApiResponse<N>> {
+  return new Promise((resolve, reject) => {
+    let newest = 0;
+    let isOver = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    function end(tell: () => void) {
+      isOver = true;
+      clearTimeout(timer);
+      tell();
     }
-  }
+
+    function ask() {
+      const attempt = newest;
+      const goOn = () => {
+        // An older attempt that fails late has already been followed by a new one.
+        if (isOver || attempt !== newest) {
+          return;
+        }
+        clearTimeout(timer);
+        if (attempt >= RETRY_DELAYS_MS.length) {
+          end(() => reject(new ApiError('offline')));
+          return;
+        }
+        newest += 1;
+        timer = setTimeout(ask, RETRY_DELAYS_MS[attempt]);
+      };
+
+      timer = setTimeout(goOn, ATTEMPT_TIMEOUT_MS);
+      callApiOnce(name, request).then(
+        (answer) => end(() => resolve(answer)),
+        (caught) => {
+          const { error, retry } = toApiError(caught);
+          if (retry) {
+            goOn();
+          } else {
+            end(() => reject(error));
+          }
+        }
+      );
+    }
+
+    ask();
+  });
 }

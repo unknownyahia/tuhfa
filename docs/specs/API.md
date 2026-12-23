@@ -57,7 +57,7 @@ Nobody is told who decided, or who reported. The reason in words is for the staf
 
 ## Sending something twice
 
-A phone loses its connection after the backend did the work but before the answer came. So everything that creates something takes a `requestId`:
+A phone loses its connection after the backend did the work but before the answer came. Or the answer takes longer than the app waits: after 15 seconds it asks again, twice at most, and the first answer counts, whichever question it belongs to. So everything that creates something takes a `requestId`:
 
 - Create it with the draft, with `createRequestId()`. Keep it until the call succeeds.
 - The same id with the same content returns the first answer. Nothing happens twice.

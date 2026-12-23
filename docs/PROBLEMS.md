@@ -13,10 +13,18 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 | **We believed instead of looking** | pins, search, "Ready", the version, the phone apps, a measurement that found nothing | what matters has a number, taken by something that does not know what we hope for. What people get is started and used, not only built |
 | **Something was read, then written later** | the repair, the search answer | read and write in one transaction. Keep an answer together with its question |
 | **One fact lived in two places** | the goals, the version, what a place is, the themes of the Android app | one place, and a command that copies or compares |
-| **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, someone who gives only their approximate position, a website that does not stand at the top of its address, a guest at a button for members | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
+| **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, someone who gives only their approximate position, an answer that comes late, a website that does not stand at the top of its address, a guest at a button for members | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
 | **Something could not be done later** | old versions, yesterday's totals, a history that was cleaned up | keep it from the first day |
 
 ## 23 December 2026
+
+### The answer came, and nobody listened
+
+**Seen.** On a simulated iPhone, on a computer with a lot to do: somebody signs in and reads "Your account is not ready".
+**Why it happened.** The app waits 15 seconds for an answer, then it asks again. From then on it did not listen to its first question any more. That one was answered after 34 seconds, and the answer was right. After its third question the app gave up.
+**Why nobody noticed.** The tests had lost answers, but no late ones. At a desk every answer comes within a second.
+**Fixed.** Every question stays open, and the first answer counts: [apiClient.ts](../mobile/src/repositories/apiClient.ts).
+**Guard.** `tests/phones/pages.test.cjs` "an answer that comes late still counts".
 
 ### On an Arabic iPhone, pictures showed the wrong part
 
