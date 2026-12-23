@@ -1,6 +1,8 @@
 import React from 'react';
 import { Image, StyleSheet, View, type ImageSourcePropType, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 
+import { LEFT_TO_RIGHT } from './DirectionRoot';
+
 export type Crop = {
   /** The point of the picture to keep in view, in percent from the left and the top. */
   at: readonly [number, number];
@@ -45,7 +47,8 @@ export function Picture({ source, ratio, crop = CENTRE, isFaded, onError, style,
       importantForAccessibility="no-hide-descendants"
       pointerEvents="none"
       onLayout={measure}
-      style={[styles.frame, style, crop.mirrored ? styles.mirrored : null]}
+      // In Arabic too: an iPhone would count `left` from the right.
+      style={[LEFT_TO_RIGHT, styles.frame, style, crop.mirrored ? styles.mirrored : null]}
     >
       {frame ? (
         <Image source={source} onError={onError} resizeMode="cover" fadeDuration={150} style={[place(frame, ratio, crop), isFaded ? styles.faded : null]} />

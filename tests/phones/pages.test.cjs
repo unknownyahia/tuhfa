@@ -226,6 +226,18 @@ test('iPhone: Arabic letters have room at both ends of a text', async (t) => {
   }
 });
 
+test('iPhone: what lies on the left stays there in Arabic', async (t) => {
+  const phone = await open(t, 'ios', 'ar');
+  const moves = ({ direction, props }) => direction === 'rtl' && props.left !== props.right;
+  assert.ok(!phone.has(moves), 'home');
+  for (const [path, , words] of FOR_EVERYONE) {
+    phone.open(path);
+    await phone.see(words);
+    await phone.settled();
+    assert.ok(!phone.has(moves), path);
+  }
+});
+
 test('Android: every theme gives Arabic letters their room', () => {
   const folder = path.join(__dirname, '..', '..', 'mobile', 'android', 'app', 'src', 'main', 'res');
   const styles = fs

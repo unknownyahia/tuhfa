@@ -40,7 +40,8 @@ export function Sheet({ title, isOpen, onClose, children }: SheetProps) {
             accessibilityViewIsModal
             style={[
               styles.panel,
-              isWide ? styles.dialog : styles.sheet,
+              // Below the clock, also when the keyboard takes half of the room: the panel gives way, and its list scrolls.
+              isWide ? styles.dialog : [styles.sheet, { marginTop: insets.top + 12 }],
               { backgroundColor: theme.ground, maxHeight: height * 0.9, paddingBottom: isWide ? 26 : Math.max(insets.bottom, 20) },
             ]}
           >
@@ -64,9 +65,9 @@ const styles = StyleSheet.create({
   frame: { flex: 1 },
   bottom: { justifyContent: 'flex-end' },
   middle: { alignItems: 'center', justifyContent: 'center' },
-  panel: { paddingTop: 24 },
+  panel: { flexShrink: 1, paddingTop: 24 },
   sheet: { borderTopEndRadius: radius.xl, borderTopStartRadius: radius.xl },
-  dialog: { borderRadius: radius.xl, maxWidth: 480, width: '92%' },
+  dialog: { borderRadius: radius.xl, marginVertical: 12, maxWidth: 480, width: '92%' },
   head: { alignItems: 'center', flexDirection: 'row', gap: 12, justifyContent: 'space-between', paddingHorizontal: 20 },
   title: { flex: 1 },
   content: { gap: 18, paddingHorizontal: 20, paddingTop: 16 },

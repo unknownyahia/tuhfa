@@ -258,11 +258,12 @@ function start({ code, platform, stored = {}, link = null, inFlight = false, pho
     return module && new Proxy(module, { get: (own, name) => (name in own || typeof name !== 'string' ? own[name] : silent[name]) });
   }
 
-  /** Every view on the screen. Pages opened later come later. */
-  function* onScreen(tag = 1) {
+  /** Every view on the screen, and which way it runs. Pages opened later come later. */
+  function* onScreen(tag = 1, around = 'ltr') {
     const view = views.get(tag);
-    yield { tag, ...view };
-    for (const child of view.children) yield* onScreen(child);
+    const direction = view.props.direction ?? around;
+    yield { tag, direction, ...view };
+    for (const child of view.children) yield* onScreen(child, direction);
   }
   const textIn = (tag) => [...onScreen(tag)].flatMap(({ name, props }) => (name === 'RCTRawText' ? [props.text] : [])).join('');
   /** By its name, the way a screen reader finds it: what it is called, or else the words in it. */

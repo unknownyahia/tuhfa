@@ -18,6 +18,22 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 
 ## 23 December 2026
 
+### On an Arabic iPhone, pictures showed the wrong part
+
+**Seen.** On the sign-in page of a simulated iPhone the boat stood at the very edge, and the city was gone. A cafe had its coffee pot in English, and two cups in Arabic.
+**Why it happened.** In an Arabic layout [React Native on an iPhone](https://github.com/facebook/react-native/blob/v0.81.5/packages/react-native/React/Views/RCTShadowView.m) counts `left` from the right. So a picture was moved the wrong way inside its frame. The newer half of React Native, which our Android app runs on, does not do that.
+**Why nobody noticed.** The wrong part of a good drawing is still a good drawing. It shows only next to the same page of the other phone.
+**Fixed.** The frame of a picture never turns around: [Picture.tsx](../mobile/src/ui/Picture.tsx).
+**Guard.** `tests/phones/pages.test.cjs` "what lies on the left stays there in Arabic".
+
+### A sheet left the screen when the keyboard opened
+
+**Seen.** On both simulated phones, while changing an update: with the keyboard open, the title of the sheet and its button "Close" were above the top of the screen.
+**Why it happened.** The repair of the same day moves the sheet up by the height of the keyboard. Nobody told the sheet that it has less room now, and on phones nothing gets smaller unless it is asked to.
+**Why nobody noticed.** The repair was tried at the desk, on a stand-in that does not know how tall things are.
+**Fixed.** The sheet gives way and stays below the clock, and its list scrolls: [Sheet.tsx](../mobile/src/ui/Sheet.tsx).
+**Guard.** `tests/phones/member.yaml` "tapOn: Close", while the keyboard is open. It is what found this.
+
 ### A guest was told off and sent nowhere
 
 **Seen.** In the demo, as a guest: the button "What is Lusail like now?" answered "Sign in first.", in red, with nothing to press.
@@ -63,7 +79,7 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 **Seen.** In enlarged pictures from both phones: the arm of "ك" in "كتارا" and the tail of "ر" in "قطر" end in a straight line.
 **Why it happened.** Arabic letters reach beyond the width that counts for them, by up to an eighth of their size. Browsers draw that part. Phones cut a text off at the edge of its box.
 **Why nobody noticed.** The letters had been looked at in browsers. In the pictures from the phones, we looked whether the words are there.
-**Fixed.** iPhone: the box of a text is wider at both ends, and takes that room back from what is around it ([T.tsx](../mobile/src/ui/T.tsx)). Android: every text has a shadow that nobody can see, because Android leaves room for shadows ([styles.xml](../mobile/android/app/src/main/res/values/styles.xml)). Android's own text code, which [Robolectric](https://robolectric.org) runs on a desk, now draws them whole. The simulated phones still have to show it (P-05).
+**Fixed.** iPhone: the box of a text is wider at both ends, and takes that room back from what is around it ([T.tsx](../mobile/src/ui/T.tsx)). Android: every text has a shadow that nobody can see, because Android leaves room for shadows ([styles.xml](../mobile/android/app/src/main/res/values/styles.xml)). The pictures from both phones now show them whole.
 **Guard.** `tests/phones/pages.test.cjs` "iPhone: Arabic letters have room at both ends of a text" and "Android: every theme gives Arabic letters their room".
 
 ### Without a connection, a member could not reach their own draft

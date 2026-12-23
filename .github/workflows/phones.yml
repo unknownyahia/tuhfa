@@ -1,9 +1,13 @@
-# Builds the Android and iPhone apps on GitHub's computers, which have the Android SDK and Xcode. The apps for the local
-# backend are then started on simulated phones, for the journeys in tests/phones. Look at the pictures they leave.
-# Start it by hand: Actions > Phone apps > Run workflow. The Android file can be installed on a phone.
+# Builds the Android and iPhone apps on GitHub's computers, which have the Android SDK and Xcode, and starts them on
+# simulated phones, for the journeys in tests/phones: with every change of the app on main. They leave pictures: look at
+# them. By hand, also for staging or production: Actions > Phone apps > Run workflow. The Android file can be installed
+# on a phone.
 name: Phone apps
 
 on:
+  push:
+    branches: [main]
+    paths: ['mobile/**', '!mobile/demo/**', 'tests/phones/**', 'tests/support/phone.cjs', '.github/workflows/phones.yml']
   workflow_dispatch:
     inputs:
       environment:
@@ -19,6 +23,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: phones-${{ github.ref }}-${{ inputs.environment || 'push' }}
+  cancel-in-progress: true
 
 env:
   MAESTRO: https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.14.0/maestro.zip
@@ -40,18 +48,18 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm --prefix mobile ci
-      - run: node scripts/set-env.cjs ${{ inputs.environment }}
+      - run: node scripts/set-env.cjs ${{ inputs.environment || 'local' }}
       # For phones and for the emulator. Signed with the debug key: good for trying it out, refused by Google Play.
       - run: ./gradlew assembleRelease --console=plain -PreactNativeArchitectures=arm64-v8a,x86_64 -PbuildNumber=${{ github.run_number }}
         working-directory: mobile/android
       - uses: actions/upload-artifact@v7
         with:
-          name: android-${{ inputs.environment }}
+          name: android-${{ inputs.environment || 'local' }}
           path: mobile/android/app/build/outputs/apk/release/*.apk
 
   # On a computer of its own: after a build there is no room left for an emulator.
   android-journeys:
-    if: inputs.environment == 'local'
+    if: (inputs.environment || 'local') == 'local'
     needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -66,7 +74,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: android-local
           path: app
@@ -112,7 +120,7 @@ jobs:
           cache: npm
           cache-dependency-path: mobile/package-lock.json
       - run: npm --prefix mobile ci
-      - run: node scripts/set-env.cjs ${{ inputs.environment }}
+      - run: node scripts/set-env.cjs ${{ inputs.environment || 'local' }}
       - run: bundle install && bundle exec pod install --project-directory=ios
         working-directory: mobile
       # For the simulator, so it needs no Apple account. A build for phones needs signing: docs/START_HERE.md.
@@ -129,24 +137,24 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ios-simulator-${{ inputs.environment }}
+          name: ios-simulator-${{ inputs.environment || 'local' }}
           path: |
             mobile/ios/App.tar.gz
             mobile/ios/build.log
       - name: Start it on a simulated iPhone
-        if: inputs.environment == 'local'
+        if: (inputs.environment || 'local') == 'local'
         run: |
           xcrun simctl boot $(xcrun simctl list devices available | grep -E "iPhone 17 \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
           npm ci && npm --prefix functions ci
           curl -fsSL -o /tmp/maestro.zip $MAESTRO && unzip -q /tmp/maestro.zip -d ~ && mv ~/maestro ~/.maestro
           xcrun simctl bootstatus booted -b
           xcrun simctl install booted mobile/ios/build/Build/Products/Release-iphonesimulator/App.app
-      - if: inputs.environment == 'local'
+      - if: (inputs.environment || 'local') == 'local'
         run: npm run test:phones
-      - if: always() && inputs.environment == 'local'
+      - if: always() && (inputs.environment || 'local') == 'local'
         run: xcrun simctl spawn booted log show --last 15m --style compact --predicate 'process == "App"' > device.log 2>&1 || true
       - uses: actions/upload-artifact@v7
-        if: always() && inputs.environment == 'local'
+        if: always() && (inputs.environment || 'local') == 'local'
         with:
           name: ios-pictures
           path: |

@@ -181,9 +181,9 @@ Going against a decision is fine, when its "look again" has come true or you kno
 ### Phones are tried in three ways
 
 23 December 2026.
-**Why.** A [stand-in](../tests/support/standIn.cjs) runs the JavaScript of the phone apps with every change, in a minute and a half and for nothing. It finds crashes, broken pages, calls that go nowhere and what happens in flight mode. Simulated phones run the whole app and leave a picture of every step: before a release, and after a change to native code or to how things look. That takes half an hour and about [a dollar of GitHub's minutes](https://docs.github.com/en/billing/reference/actions-runner-pricing). What a camera, a real position, VoiceOver and a slow phone do, only people with phones find out (P-02).
-**Instead of.** Tests with invented parts of React Native: they test what was invented, and would have passed on both mistakes that made the apps useless. Simulated phones with every change: a minute on a Mac costs ten times as much as on Linux.
-**Look again when.** The stand-in needs repairs more often than the app does. Or React Native moves to 0.82 (P-04): then it has to speak the new architecture.
+**Why.** A [stand-in](../tests/support/standIn.cjs) runs the JavaScript of the phone apps with every change, on any computer, in a minute and a half. It finds crashes, broken pages, calls that go nowhere and what happens in flight mode. Simulated phones run the whole app, and leave a picture of every step. That takes 40 minutes, so they start when a change of the app is on `main`, and nobody waits for them. [In a public repository they cost nothing](https://docs.github.com/en/billing/concepts/product-billing/github-actions). What a camera, a real position, VoiceOver and a slow phone do, only people with phones find out (P-02).
+**Instead of.** Tests with invented parts of React Native: they test what was invented, and would have passed on both mistakes that made the apps useless. Simulated phones only before a release: they found two mistakes in repairs that everything else had called good.
+**Look again when.** The stand-in needs repairs more often than the app does. Simulated phones fail for no reason: nobody looks at a red cross that is often wrong. Or React Native moves to 0.82 (P-04): then the stand-in has to speak the new architecture.
 
 ### The words of names are one small document
 
