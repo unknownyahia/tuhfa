@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useAuth } from '../../context/AuthContext';
 import { useLocalization } from '../../context/LocalizationContext';
-import { FAILURE_COPY, fill, sayCount, useCopy } from '../../i18n/copy';
+import { sayCount, useCopy } from '../../i18n/copy';
 import { asLtr, formatAgo } from '../../i18n/format';
 import { getStaffStats } from '../../services/analyticsService';
 import { observeOpenReports } from '../../services/moderationService';
@@ -11,7 +11,7 @@ import { msToWallTime } from '../../shared';
 import type { StaffStats } from '../../types/analytics';
 import type { ModerationReport } from '../../types/report';
 import { Icon } from '../../ui/Icon';
-import { EmptyShell, ShutShell } from '../../ui/Mark';
+import { EmptyShell } from '../../ui/Mark';
 import { Notice } from '../../ui/Notice';
 import { Page } from '../../ui/Page';
 import { Press } from '../../ui/Press';
@@ -22,6 +22,7 @@ import { useLayout, useTheme } from '../../ui/theme';
 import { T } from '../../ui/T';
 import { getFailureMessage } from '../../utils/failureMessage';
 import { useNow } from '../../utils/useNow';
+import { Shut } from '../account/Shut';
 import { Decisions } from './Decisions';
 import { Numbers } from './Numbers';
 import { OrganizationForm } from './OrganizationForm';
@@ -33,14 +34,13 @@ import { TeamForm } from './TeamForm';
 export function StaffScreen() {
   const c = useCopy();
   const { account } = useAuth();
-  const { language } = useLocalization();
   const { isWide } = useLayout();
   const isStaff = account?.role === 'moderator' || account?.role === 'admin';
 
   if (!isStaff) {
     return (
       <Page title={c('staff.title')}>
-        <Centre picture={<ShutShell />} title={fill(FAILURE_COPY.not_allowed[language], language)} heading={2} />
+        <Shut />
       </Page>
     );
   }

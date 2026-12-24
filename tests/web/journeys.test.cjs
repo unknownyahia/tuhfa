@@ -484,6 +484,39 @@ journey('an organizer publishes in both languages, changes the event and cancels
   for (const person of [organizer, guest, saver]) await person.leave();
 });
 
+journey('a page for organizers says no only when it knows who is there', async () => {
+  const NO = 'Your account cannot do this.';
+  const organizer = await visitor();
+  await organizer.context.addInitScript((no) => {
+    new MutationObserver(() => {
+      window.saidNo ||= document.body?.innerText.includes(no) ?? false;
+    }).observe(document, { childList: true, subtree: true, characterData: true });
+  }, NO);
+  // A new device knows nothing about the account yet, and a backend that has just been started takes a moment.
+  await organizer.context.route('**/bootstrapAccount', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await organizer.go('/organizer');
+  await organizer.see('Sign in first.');
+  await organizer.link('Sign in').click();
+  await organizer.field('Email').fill('organizer@example.test');
+  await organizer.page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await organizer.button('Sign in').click();
+  await organizer.see(/of 5 promoted events in use/);
+  assert.equal(organizer.path(), '/organizer');
+  assert.equal(await organizer.page.evaluate(() => window.saidNo ?? false), false, 'the page said no while it was still asking');
+  await organizer.leave();
+
+  const member = await visitor();
+  await member.signIn('member@example.test');
+  for (const path of ['/organizer', '/staff']) {
+    await member.go(path);
+    await member.see(NO);
+  }
+  await member.leave();
+});
+
 journey('a new person confirms their email before contributing, and can leave for good', async () => {
   const email = 'newcomer@example.test';
   const person = await visitor({ expected: [REFUSED] });

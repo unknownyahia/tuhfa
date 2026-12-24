@@ -12,18 +12,17 @@ import { describeEventTime, getDayTile, LIMITS } from '../../shared';
 import { Button, IconButton } from '../../ui/Button';
 import { Toggle } from '../../ui/Choice';
 import { Field } from '../../ui/Field';
-import { ShutShell } from '../../ui/Mark';
 import { confirm, toast } from '../../ui/messages';
 import { Notice } from '../../ui/Notice';
 import { Page } from '../../ui/Page';
 import { Press } from '../../ui/Press';
 import { Row } from '../../ui/Row';
 import { SectionTitle } from '../../ui/SectionTitle';
-import { Centre } from '../../ui/States';
 import { useTheme } from '../../ui/theme';
 import { T } from '../../ui/T';
 import { getFailureMessage } from '../../utils/failureMessage';
 import { useNow } from '../../utils/useNow';
+import { Shut } from '../account/Shut';
 import { PhotoField } from '../compose/PhotoField';
 import { PlacePicker, PlacePromise } from '../compose/PlacePicker';
 import { DayTile } from '../discovery/cards';
@@ -48,7 +47,7 @@ export function OrganizerScreen() {
   if (!organization) {
     return (
       <Page title={c('organizer.yourEvents')}>
-        <Centre picture={<ShutShell />} title={fill(FAILURE_COPY.not_allowed[language], language)} heading={2} />
+        <Shut />
       </Page>
     );
   }

@@ -13,10 +13,18 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 | **We believed instead of looking** | pins, search, "Ready", the version, the phone apps, a measurement that found nothing, a simulated phone that was "just slow" | what matters has a number, taken by something that does not know what we hope for. What people get is started and used, not only built |
 | **Something was read, then written later** | the repair, the search answer | read and write in one transaction. Keep an answer together with its question |
 | **One fact lived in two places** | the goals, the version, what a place is, the themes of the Android app | one place, and a command that copies or compares |
-| **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, someone who gives only their approximate position, an answer that comes late, a website that does not stand at the top of its address, a guest at a button for members | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
+| **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, someone who gives only their approximate position, an answer that comes late, a website that does not stand at the top of its address, a guest at a button for members, a page that opens before it knows who is there | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
 | **Something could not be done later** | old versions, yesterday's totals, a history that was cleaned up | keep it from the first day |
 
 ## 24 December 2026
+
+### The page said no before it knew who was there
+
+**Seen.** While filming the longer GIF for the README. An organizer signs in and opens their page. For a second it says "Your account cannot do this.", then their events appear. Without a connection it would have stayed like that.
+**Why it happened.** The backend says what an account may do. The pages for organizers and for staff looked for a yes, and took "no answer yet" for a no.
+**Why nobody noticed.** The journey waited for the events and never read what stood there before. The second time the app knows the answer already, and at a desk the first one is quick too.
+**Fixed.** Both pages wait, or offer to try again, or ask a guest to sign in. They say no only to somebody they know: [Shut.tsx](../mobile/src/features/account/Shut.tsx).
+**Guard.** `tests/web/journeys.test.cjs` "the page said no while it was still asking".
 
 ### The simulated iPhone was busy with itself
 
