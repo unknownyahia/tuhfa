@@ -80,7 +80,7 @@ Sign in as `member@example.test` with the password `local-only`.
 
 A personal project. It runs whole on one computer and in the demo. Not proven yet:
 
-- **On a real phone.** On simulated phones the Android app passes all six journeys. The iPhone app passed five, and stopped near the end of the sixth, at a mistake that is repaired and [waits for its second try](docs/TASKS.md#p-05-the-last-journey-on-an-iphone). Nobody has held them in a hand yet.
+- **On a real phone.** Both apps pass all six journeys on simulated phones. Nobody has held them in a hand yet.
 - **On a server.** Everything is ready for one, and there is none. It is not in the stores.
 - **With real places.** The ones you see are samples.
 - **The Arabic.** It was written with AI, and no native editor has read it.

@@ -10,11 +10,21 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 
 | Kind | Seen in | So now |
 | --- | --- | --- |
-| **We believed instead of looking** | pins, search, "Ready", the version, the phone apps, a measurement that found nothing | what matters has a number, taken by something that does not know what we hope for. What people get is started and used, not only built |
+| **We believed instead of looking** | pins, search, "Ready", the version, the phone apps, a measurement that found nothing, a simulated phone that was "just slow" | what matters has a number, taken by something that does not know what we hope for. What people get is started and used, not only built |
 | **Something was read, then written later** | the repair, the search answer | read and write in one transaction. Keep an answer together with its question |
 | **One fact lived in two places** | the goals, the version, what a place is, the themes of the Android app | one place, and a command that copies or compares |
 | **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, someone who gives only their approximate position, an answer that comes late, a website that does not stand at the top of its address, a guest at a button for members | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
 | **Something could not be done later** | old versions, yesterday's totals, a history that was cleaned up | keep it from the first day |
+
+## 24 December 2026
+
+### The simulated iPhone was busy with itself
+
+**Seen.** After each repair the journeys stopped on the iPhone again, now here, now there. On the last picture the app was right, and only the journey had run out of time. A service on the same computer that answers within milliseconds had taken eight seconds.
+**Why it happened.** GitHub's Macs are virtual. Apple's push service gets no certificate on them and asks again about ten times a second, each time over a new encrypted connection. A new phone also sorts and indexes for some minutes. The app hardly got a turn.
+**Why nobody noticed.** "GitHub's computers are slow" sounded like an answer, so nobody asked on. The phone's own log had it all the time: four of every five lines came from that service.
+**Fixed.** The service is switched off, because we send nothing through it. The journeys begin when the phone has nothing else to do, and they are more patient than the app: [phones.yml](../.github/workflows/phones.yml). Tried twice in a row, all six passed both times, in 12 minutes instead of 25.
+**Guard.** `.github/workflows/phones.yml` "bootout system/com.apple.apsd". The run stops there when Apple gives the service another name.
 
 ## 23 December 2026
 

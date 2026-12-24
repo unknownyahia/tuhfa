@@ -24,7 +24,6 @@ If people are to use it one day, this is the way there. [TASKS.md](TASKS.md) has
 
 | | Task |
 | --- | --- |
-| No simulated iPhone has shown the last two repairs | P-05 |
 | Nobody has held the phone apps in a hand | P-02 |
 | Nothing runs on a server | S-01, S-02 |
 | No real places are published | C-01 |
@@ -38,7 +37,7 @@ Five steps. Each ends with something you can see.
 
 ### 1. It runs on real phones and a real server
 
-P-05, S-01, P-02, L-02.
+S-01, P-02, L-02.
 
 **Done when** someone with an iPhone and someone with an Android phone, each on mobile data, can search in Arabic, open a place, get directions, and post an update that the other one sees.
 

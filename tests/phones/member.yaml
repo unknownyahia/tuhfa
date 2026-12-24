@@ -1,4 +1,6 @@
 # Somebody with an account shares what they found.
+# The app asks the backend three times, for 48 seconds in all, before it says that something is wrong. A journey waits
+# longer than that: so it stops at what the app says, and not at a slow computer.
 appId: ${APP}
 ---
 - launchApp:
@@ -21,7 +23,7 @@ appId: ${APP}
 - pressKey: Enter
 - extendedWaitUntil:
     visible: What did you find.
-    timeout: 60000
+    timeout: 90000
 
 - tapOn: Title
 - inputText: Window table is free
@@ -41,7 +43,7 @@ appId: ${APP}
 - tapOn: Publish
 - extendedWaitUntil:
     visible: Your update is out
-    timeout: 60000
+    timeout: 90000
 - takeScreenshot: 6-published
 - tapOn: See your update
 - extendedWaitUntil:
@@ -56,7 +58,7 @@ appId: ${APP}
 - tapOn: Send
 - extendedWaitUntil:
     visible: 1 comment
-    timeout: 30000
+    timeout: 90000
 - tapOn: Edit
 - extendedWaitUntil:
     visible: Close

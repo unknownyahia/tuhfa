@@ -6,9 +6,8 @@ The letters: **S** server, **P** phones, **C** content, **O** running it, **L** 
 
 | | Task | About | Needs |
 | --- | --- | --- | --- |
-| [P-05](#p-05-the-last-journey-on-an-iphone) | The last journey on an iPhone | 1 hour | |
 | [S-01](#s-01-staging) | Staging | half a day | a Google account with a card |
-| [P-02](#p-02-try-everything-on-real-phones) | Try everything on real phones | 2 days | S-01, P-05, two phones |
+| [P-02](#p-02-try-everything-on-real-phones) | Try everything on real phones | 2 days | S-01, two phones |
 | [L-02](#l-02-is-the-name-free) | Is the name free? | half a day | |
 | [C-01](#c-01-real-places) | Real places | 2 weeks | someone who goes there |
 | [C-02](#c-02-a-native-editor-reads-the-arabic) | A native editor reads the Arabic | 1 day | an editor |
@@ -68,18 +67,9 @@ It makes the backend answer only our own apps. Without it, anyone can write a sc
 
 ## Phones
 
-### P-05 The last journey on an iPhone
-
-On a simulated iPhone five of the six journeys pass. The one of a member signs in, shares an update and comments on it. It stopped where the update is changed: the keyboard pushed the sheet off the screen, and "Close" with it. That is repaired, and so are the pictures on an Arabic iPhone ([PROBLEMS.md](PROBLEMS.md#a-sheet-left-the-screen-when-the-keyboard-opened)). Android has shown the first repair. GitHub had no Mac to spare for the iPhone.
-
-1. GitHub, Actions, Phone apps, Run workflow, "local", "ios".
-2. Look at the pictures: the sheet "Edit" with the keyboard open, and the sign-in page at night. The city stands on the left, the boat on the right.
-
-**Done when** all six journeys pass, and someone has looked at the pictures.
-
 ### P-02 Try everything on real phones
 
-Simulated phones go through [the journeys](../tests/phones). What is left after P-05 needs a hand, a camera, a street and a slow network.
+Simulated phones go through [the journeys](../tests/phones). What is left needs a hand, a camera, a street and a slow network.
 
 Put them on an iPhone and on a middle-class Android phone. Android: GitHub, Actions, Phone apps, Run workflow, "staging", then install the file from the end of that run. iPhone: a Mac with Xcode, [START_HERE.md, part 5](START_HERE.md#5-run-it-on-a-phone). Go through the list in both languages, once in dark mode. Tick or write down.
 

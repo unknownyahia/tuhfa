@@ -151,11 +151,24 @@ jobs:
       - name: Start it on a simulated iPhone
         if: (inputs.environment || 'local') == 'local'
         run: |
+          sudo mdutil -a -i off
           xcrun simctl boot $(xcrun simctl list devices available | grep -E "iPhone 17 \(" | tail -1 | grep -oE "[0-9A-F-]{36}")
           npm ci && npm --prefix functions ci
           curl -fsSL -o /tmp/maestro.zip $MAESTRO && unzip -q /tmp/maestro.zip -d ~ && mv ~/maestro ~/.maestro
           xcrun simctl bootstatus booted -b
           xcrun simctl install booted mobile/ios/build/Build/Products/Release-iphonesimulator/App.app
+      # GitHub's Macs are virtual. Apple's push service gets no certificate on them, and asks again about ten times a
+      # second, for ever. We send nothing through it. A new phone also sorts and indexes for some minutes. Until all that
+      # is over the app hardly gets a turn.
+      - name: Wait until it has nothing else to do
+        if: (inputs.environment || 'local') == 'local'
+        run: |
+          xcrun simctl spawn booted launchctl bootout system/com.apple.apsd
+          for i in $(seq 90); do
+            [ "$(sysctl -n vm.loadavg | awk '{ print int($2) }')" -lt 15 ] && break
+            sleep 5
+          done
+          uptime
       - if: (inputs.environment || 'local') == 'local'
         run: npm run test:phones
       - if: always() && (inputs.environment || 'local') == 'local'
