@@ -85,8 +85,10 @@ A personal project. It runs whole on one computer and in the demo. Not proven ye
 - **With real places.** The ones you see are samples.
 - **The Arabic.** It was written with AI, and no native editor has read it.
 
-## Whose is what
+## How it was made
 
-By [Yahia Zagad](https://github.com/unknownyahia), built with [Claude Code](https://claude.com/claude-code). [AGENTS.md](AGENTS.md) is what the agent reads first.
+By [Yahia Zagad](https://github.com/unknownyahia). The idea and the direction are mine. [Claude Code](https://claude.com/claude-code) was my development tool, and it wrote most of the code and the tests. [AGENTS.md](AGENTS.md) is what it reads first.
+
+## Licence
 
 The code and the drawings are under the [MIT licence](LICENSE): use them, and keep the name. The fonts are under the SIL Open Font License, and the coast on the map is © OpenStreetMap contributors. [mobile/assets](mobile/assets/README.md) and [tests/fixtures](tests/fixtures/README.md) have the details.

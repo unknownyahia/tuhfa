@@ -12,6 +12,7 @@ Codex, Claude Code and others read this page by themselves. People start with [R
 - What the app or the backend newly takes from Firebase needs its twin in `mobile/demo`. `npm run test:demo` says when one is missing.
 - When a page no longer says what the code does, change it in the same commit.
 - Read what the tests say before you commit, not in the same command.
+- A commit has the owner's name alone, without a line about the tool. [README.md](README.md#how-it-was-made) says how this was made.
 - A choice that someone will ask about: three lines in DECISIONS. A mistake that got past the tests: an entry in PROBLEMS, with a guard you have seen fail.
 - A number, a position or a claim about the world comes with its source, and you opened that source. Say "I do not know" when you do not.
 
