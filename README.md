@@ -8,9 +8,9 @@
 
 Nothing to install and no account. Search, share an update, then look at it as a guest, an organizer or a moderator. What you do stays in your tab.
 
-![Two phones side by side, one in English by day and one in Arabic at night: a search with a typo, the map, a place, and an update that is shared and shows up at once](docs/tour.gif)
+[![A film of the app in twelve short chapters: what is on tonight, a search with a typo, the map, a place, sharing an update, which appears on another phone at once, the desert without a signal, the website, Arabic, the night, an organizer who puts on an event, and the team that takes an update down](docs/tour.gif)](https://unknownyahia.github.io/tuhfa/)
 
-<sub>The real app, filmed by [a script](design/tour.cjs). The places in it are made up.</sub>
+<sub>The real app with its real backend, filmed by [a script](design/tour.cjs). The people and places in it are made up.</sub>
 
 ## What it does
 

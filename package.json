@@ -21,6 +21,7 @@
     "test:app": "npm run env -- local && node scripts/run-tests.cjs phones/pages",
     "test:phones": "node scripts/run-tests.cjs phones/journeys",
     "demo": "npm run env -- demo && npm run web:build && node tests/support/site.cjs --demo",
+    "film": "npm run env -- local && npm run web:build && node design/tour.cjs",
     "web:build": "npm --prefix mobile run web:build",
     "env": "node scripts/set-env.cjs",
     "brand": "node scripts/set-brand.cjs",
