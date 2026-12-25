@@ -201,6 +201,7 @@ Open the item before you hide it. Afterwards its photo cannot be opened any more
 Drafts: `mobile/web/legal/terms.html` and `privacy.html`, in both languages. Give the lawyer these questions:
 
 - Qatar's law on personal data (13 of 2016): is anything missing, and does anyone have to be told?
+- What people share is kept in Doha. The login is not. Google keeps it [only in the United States](https://firebase.google.com/support/privacy): the email address, the password, and for a few weeks the internet address. Its web servers note the internet address of each visit for a few months, wherever they stand. Is that allowed, and do people have to agree to it?
 - Pictures of people without consent (Article 333 of the penal code, and the [2025 addition to the cybercrime law](https://www.pinsentmasons.com/en-gb/out-law/news/qatar-penalties-unauthorised-photography-cybercrime-law)): what do we owe when someone uploads one?
 - How long must we keep the record of what staff did? The words it was about go after 180 days, the decision stays.
 - We tell authors which rule they broke, and never who reported them. Is that enough, and is it too much?

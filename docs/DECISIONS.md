@@ -215,10 +215,10 @@ Going against a decision is fine, when its "look again" has come true or you kno
 
 ### Doha, `me-central1`
 
-22 December 2026.
-**Why.** The data stays in the country, and it is the nearest region for people here. Functions, storage, schedules and triggers are all offered there.
+22 December 2026. Until 25 December this said that all data stays in the country.
+**Why.** What people share stays in the country, and it is the nearest region for people here. Functions, storage, schedules and triggers are all offered there. The login has no region to choose. [Google runs it only in the United States](https://firebase.google.com/support/privacy), so email addresses and passwords are kept there.
 **Instead of.** The cheapest region.
-**Look again when.** The lawyer says that something may not be stored there, or has to be (L-01).
+**Look again when.** The lawyer says that something may not be stored there, or has to be, or that a login may not be kept abroad (L-01).
 
 ### Qatar time everywhere
 

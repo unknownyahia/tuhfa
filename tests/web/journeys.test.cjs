@@ -520,6 +520,10 @@ journey('a page for organizers says no only when it knows who is there', async (
 journey('a new person confirms their email before contributing, and can leave for good', async () => {
   const email = 'newcomer@example.test';
   const person = await visitor({ expected: [REFUSED] });
+  // What people agree to has to say where their login is kept.
+  await person.go('/legal/privacy.html');
+  await person.see(/in the United States/);
+  await person.see(/في الولايات المتحدة/);
   await person.go('/register');
   await person.field('Name other people will see').fill('Layla');
   await person.field('Email').fill(email);
