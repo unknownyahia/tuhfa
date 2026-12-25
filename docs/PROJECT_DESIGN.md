@@ -76,7 +76,7 @@ Before changing something, look here for what holds it up. Each rule has a test 
 - **Navigation.** One stack for guests and members, so signing in returns to the same page and finishes what was asked, such as a save. In browsers the address holds the state of Explore, so a search can be shared.
 - **Language.** The first language follows the device, then the person's choice. What people write is shown in the direction it was written in. Digits are 0 to 9 in both languages.
 - **Time.** Everything is Qatar time, on every device.
-- **Without a connection.** What was loaded stays readable. A draft stays on the device, and so does the backend's last word on what this person may do, so that they reach it. The page says so only when no answer came.
+- **Without a connection.** What was loaded stays readable, and [a search looks through it](specs/DISCOVERY.md#without-a-connection). A draft stays on the device, and so does the backend's last word on what this person may do, so that they reach it. The page says so only when no answer came.
 - **On the web.** The first download holds the pages that visitors open. Posting, the account, organizers, staff and maps come when they are needed. A tiny script asks for the opening picture and the typeface of the buttons before the app has arrived ([early.web.ts](../mobile/src/early.web.ts)). The app then asks for its other typefaces before anything else, so that the page does not move when they come. All other pictures wait until they are near.
 
 ## The backend

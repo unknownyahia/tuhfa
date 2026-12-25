@@ -139,8 +139,21 @@ for (const [platform, name] of Object.entries(PHONES)) {
     await before.press('Publish');
     await before.see(/Your draft is saved on this device/);
 
-    const phone = await open(t, platform, 'en', { stored: before.kept(), inFlight: true });
+    const phone = await open(t, platform, 'en', { stored: before.kept(), inFlight: true, here: [25.2867, 51.5264] });
     await phone.see(/^You are offline/);
+    const results = () => Number.parseInt(phone.words().findLast((words) => /^\d+ results?$/.test(words)), 10);
+    phone.open('explore');
+    await phone.until(() => results() > 0, 'The list that had been loaded');
+    const all = results();
+    phone.open('explore?text=quiet%20coffee');
+    await phone.until(() => results() > 0 && results() < all, 'A search through what had been loaded');
+    phone.open('explore?text=near%20me');
+    await phone.press('Use my location');
+    await phone.until(() => results() > 0 && results() < all, 'What had been loaded and is close');
+    phone.open('explore?text=zzzz');
+    await phone.until(() => results() === 0, 'An end of the search');
+    assert.ok(phone.words().some((words) => words.startsWith('We could not reach')), 'it says why there is nothing');
+    assert.ok(!phone.words().includes('Nothing matches that yet'), 'nobody could be asked, so it does not say that there is nothing');
     phone.open('post');
     await phone.see('We brought back your unfinished draft.');
     phone.fly(false);

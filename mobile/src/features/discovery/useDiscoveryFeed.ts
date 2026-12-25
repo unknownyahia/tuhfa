@@ -169,18 +169,19 @@ export function useDiscoveryFeed({
     };
   }, [areaKey, request, token]);
 
-  React.useEffect(() => {
-    if (isPlainFeed) {
-      loadCachedFeed(Date.now()).then(setSaved).catch(() => undefined);
-    }
-  }, [isPlainFeed]);
-
   const live = React.useMemo(() => KINDS.flatMap((kind) => pages[kind]?.items ?? []), [pages]);
   const confirmed = KINDS.every((kind) => pages[kind] && !pages[kind]?.fromCache);
   // The three lists come within a moment of each other. Shown one by one, they would be ranked again
   // each time, and what someone is about to tap would jump.
   const isComing = !KINDS.every((kind) => pages[kind]) && !failed && !isLate;
-  const showsSaved = !confirmed && isPlainFeed && saved !== null && (isComing || live.length === 0);
+  // What was loaded the last time stands in for an answer. A search waits a moment for its own.
+  const wantsSaved = !confirmed && (isComing ? isPlainFeed : live.length === 0);
+  React.useEffect(() => {
+    if (wantsSaved) {
+      loadCachedFeed(Date.now()).then(setSaved).catch(() => undefined);
+    }
+  }, [wantsSaved]);
+  const showsSaved = wantsSaved && saved !== null;
   const pool = showsSaved ? saved.items : isComing ? NOTHING : live;
 
   React.useEffect(() => {
@@ -195,12 +196,14 @@ export function useDiscoveryFeed({
         pool.filter(
           (item) =>
             (!item.authorId || !hiddenAuthorIds.has(item.authorId)) &&
+            // The backend sends only what lies there. The saved list holds all of Qatar.
+            (areaIds.length === 0 || areaIds.includes(item.areaId)) &&
             (bounds === null || isInsideBounds(item.point, bounds))
         ),
         { nowMs, origin, query: parsed, savedIds },
         (parsed.nearMe || second.now?.beyond === NEAR_ME) && origin && sort === 'recommended' ? 'nearest' : sort
       ),
-    [bounds, hiddenAuthorIds, nowMs, origin, parsed, pool, savedIds, second.now, sort]
+    [areaIds, bounds, hiddenAuthorIds, nowMs, origin, parsed, pool, savedIds, second.now, sort]
   );
 
   const hasItems = items.length > 0;
@@ -241,12 +244,12 @@ export function useDiscoveryFeed({
   }, [hasItems, isGuess, isLate, isSearch, isSettled, text]);
 
   const retry = React.useCallback(() => setAttempt((value) => value + 1), []);
-  const isWaiting = (!confirmed && !failed && pool.length === 0) || (wantsNext && !failed);
+  const isWaiting = !failed && ((!confirmed && !hasItems) || wantsNext);
 
   return {
     items,
     status: isWaiting ? 'loading' : failed && !confirmed ? 'offline' : 'ready',
-    staleSince: showsSaved && (isLate || failed) ? saved.savedAt : null,
+    staleSince: showsSaved && hasItems && (isLate || failed) ? saved.savedAt : null,
     isTruncated: KINDS.some((kind) => pages[kind]?.full),
     parsed,
     text: second.now?.text ?? text,

@@ -39,6 +39,12 @@ After the last result, and when there is none, one line lets people tell us by m
 
 When a search for a mall, a gym or another thing in `WANTED` finds nothing, a counter goes up, and nothing else is kept. The staff page shows the list. That is how we learn what is missing.
 
+## Without a connection
+
+The device keeps the last list that nobody had narrowed, at most 80 items, for a week: [feedCache.ts](../../mobile/src/features/discovery/feedCache.ts). When no answer comes, that list stands in. A search checks and ranks it like any other, and the page says from when it is.
+
+When nothing in it matches, the page says that we could not be reached. It never says that there is nothing, because nobody could be asked. The next best thing also has to wait for the connection.
+
 ## Tokens
 
 Every public copy has `searchTokens`, made by `buildSearchTokens` when it is written:

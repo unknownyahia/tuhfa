@@ -566,7 +566,11 @@ journey('without a connection, what was loaded before is still there and says so
   await guest.context.route(/127\.0\.0\.1:(8080|5001|9099|9199)/, (route) => route.abort());
   await guest.page.reload();
   await guest.see(/You are offline/);
+  await guest.link(/Dune Edge Camp/).waitFor();
+  await guest.page.getByRole('searchbox', { name: 'Search' }).fill('quiet coffee');
+  await guest.button('Remove Quiet').waitFor();
   await guest.link(/Quiet Page Cafe/).waitFor();
+  await guest.notSee(/Dune Edge Camp/);
   await guest.leave();
 });
 

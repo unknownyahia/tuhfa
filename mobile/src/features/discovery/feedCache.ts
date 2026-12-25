@@ -4,8 +4,9 @@ import { SCHEMA_VERSION, SEARCH_VERSION } from '../../shared';
 import type { ItemView } from './discoveryRepository';
 
 /**
- * The last unfiltered feed, so the app opens with something useful when there is no connection.
- * It only ever holds public items. Nothing about the person is stored here.
+ * The last unfiltered feed, so the app opens with something useful when there is no connection, and a
+ * search has something to look through. It only ever holds public items. Nothing about the person is
+ * stored here.
  */
 const KEY = `app.feed.${SCHEMA_VERSION}.${SEARCH_VERSION}`;
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;

@@ -13,8 +13,18 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 | **We believed instead of looking** | pins, search, "Ready", the version, the phone apps, a measurement that found nothing, a simulated phone that was "just slow" | what matters has a number, taken by something that does not know what we hope for. What people get is started and used, not only built |
 | **Something was read, then written later** | the repair, the search answer | read and write in one transaction. Keep an answer together with its question |
 | **One fact lived in two places** | the goals, the version, what a place is, the themes of the Android app | one place, and a command that copies or compares |
-| **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, someone who gives only their approximate position, an answer that comes late, a website that does not stand at the top of its address, a guest at a button for members, a page that opens before it knows who is there | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
+| **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, a search without one, someone who gives only their approximate position, an answer that comes late, a website that does not stand at the top of its address, a guest at a button for members, a page that opens before it knows who is there | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
 | **Something could not be done later** | old versions, yesterday's totals, a history that was cleaned up | keep it from the first day |
+
+## 25 December 2026
+
+### A search without a connection asked only the backend
+
+**Seen.** While describing in simple words what the app can do, and trying every sentence. A phone in flight mode opens the app with the list of the last time. A search in it said "0 results. We could not reach Tuhfa.", although the answer lay on the phone.
+**Why it happened.** The saved list was made for the page without a search. In browsers Firebase keeps a copy of its own on the disk and searches that. On phones it has none.
+**Why nobody noticed.** The film shows a search in the desert, on the website. The test for the phones opened the app in flight mode, and searched for nothing.
+**Fixed.** When no answer comes, a search looks through the saved list, by the same rules as always: [useDiscoveryFeed.ts](../mobile/src/features/discovery/useDiscoveryFeed.ts).
+**Guard.** `tests/phones/pages.test.cjs` "A search through what had been loaded".
 
 ## 24 December 2026
 
