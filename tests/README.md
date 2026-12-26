@@ -7,7 +7,7 @@ What each file proves, and how to add to it. All of them run on this computer, a
 | `shared.test.cjs` | Search in both languages, ranking, areas, Qatar time, counting | `npm run test:shared` |
 | `rules.emulator.test.cjs` | Who may read and write what: each row for six kinds of people | `npm run test:backend` |
 | `api.emulator.test.cjs` | Every function: what it does, whom it refuses, that twice is the same as once | the same |
-| `background.emulator.test.cjs` | Deleting and exporting an account, the hourly and nightly jobs, summaries | the same |
+| `background.emulator.test.cjs` | Deleting and exporting an account, the hourly and nightly jobs, what a changed place or organizer carries into older copies, summaries | the same |
 | `photos.emulator.test.cjs` | From the upload to the photo people see, and its end | the same |
 | `usage.emulator.test.cjs` | Counting visits and crashes says nothing about a person | the same |
 | `places.emulator.test.cjs` | The import from the spreadsheet | the same |

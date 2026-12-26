@@ -12,11 +12,19 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 | --- | --- | --- |
 | **We believed instead of looking** | pins, search, "Ready", the version, the phone apps, a measurement that found nothing, a simulated phone that was "just slow", where a login is kept, how many names were asked | what matters has a number, taken by something that does not know what we hope for. What people get is started and used, not only built |
 | **Something was read, then written later** | the repair, the search answer | read and write in one transaction. Keep an answer together with its question |
-| **One fact lived in two places** | the goals, the version, what a place is, the themes of the Android app | one place, and a command that copies or compares |
+| **One fact lived in two places** | the goals, the version, what a place is, the themes of the Android app, what a place or an organizer lends to what is shared there | one place, and a command that copies or compares |
 | **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, a search without one, someone who gives only their approximate position, an answer that comes late, a website that does not stand at the top of its address, a guest at a button for members, a page that opens before it knows who is there | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
 | **Something could not be done later** | old versions, yesterday's totals, a history that was cleaned up | keep it from the first day |
 
 ## 26 December 2026
+
+### A new name stopped at the older copies
+
+**Seen.** While explaining the data for somebody who studied databases, with one question: when this changes, who changes the copies? A place got a new name, and an update from last week still said the old one. An organizer lost the check mark, and older events still showed it. A pin was corrected, and what had been shared there stayed at the wrong spot.
+**Why it happened.** A copy borrows from the author, from the place and from the organizer. Only for the author something carried a change along. The other two were left to the nightly job.
+**Why nobody noticed.** That job looks at what changed in the last two days, so every fresh example was right the next morning. And the tests gave a new name to a person. Nobody asked who else has a name.
+**Fixed.** `onPlaceChanged` and `onOrganizationChanged` do what `onUserChanged` does. What copies borrow stands in one list, `LENT` in [maintenance.js](../functions/src/maintenance.js). At a place, a copy shows where the place is now. Events that are over follow too.
+**Guard.** `tests/background.emulator.test.cjs` "whatever a public copy borrows is watched" asks the builders themselves, so it also fails for a field that somebody borrows next year.
 
 ### Three sentences on the front page said too much
 

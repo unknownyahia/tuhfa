@@ -29,7 +29,7 @@ Where everything is stored. The exact fields of what the app reads are types in 
 
 | `precision` | What the person chose | `point` is |
 | --- | --- | --- |
-| `venue` | a place we know | the place |
+| `venue` | a place we know | the place. The public copy shows where the place is now, so a corrected pin corrects what was shared there |
 | `area` | an area | the middle of the area |
 | `pin` | a point on the map | that point, rounded to about 110 metres |
 
@@ -80,4 +80,5 @@ Firestore deletes by itself what has an `expiresAt`. The fields are listed under
 1. Add the field to the type in [contracts.ts](../../mobile/src/shared/contracts.ts), and to `BLANK` and the builder in [publicItems.js](../../functions/src/publicItems.js).
 2. `npm run shared:build`. TypeScript now shows every place that needs it.
 3. Old documents do not have it. Read it as `value ?? null`, for good: old apps stay on phones.
-4. The nightly job rebuilds copies that changed in the last two days. `npm run rebuild` does it for all of them.
+4. If a copy takes it from a person, a place or an organizer, add it to `LENT` in [maintenance.js](../../functions/src/maintenance.js). Then a change there reaches the copies.
+5. The nightly job rebuilds copies that changed in the last two days. `npm run rebuild` does it for all of them.

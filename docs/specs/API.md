@@ -39,7 +39,7 @@ const { postId } = await callApi('publishPost', { requestId, title, text, catego
 | `recordVisit` | everyone | Adds one to counters from a fixed list. See [usage.ts](../../mobile/src/shared/usage.ts) | |
 | `reportCrash` | everyone | What went wrong in the app, without what people typed | |
 
-By themselves: `onUserChanged` (a new name or a suspension reaches everything they published), `onEventChanged` (tells everyone who saved an event that it moved or was cancelled), `onDeletionRequested`, `sweepEvents` (every hour), `nightly` (03:00 in Qatar).
+By themselves: `onUserChanged` (a new name or a suspension reaches everything they published), `onPlaceChanged` and `onOrganizationChanged` (a new name, a corrected pin or a lost check mark reaches every update and event there), `onEventChanged` (tells everyone who saved an event that it moved or was cancelled), `onDeletionRequested`, `sweepEvents` (every hour), `nightly` (03:00 in Qatar).
 
 ## Who hears about a decision
 

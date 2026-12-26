@@ -16,11 +16,24 @@ const NUMBERS_DAYS = 30;
 /** About 60 KB. A phone only asks for it when a search found nothing. */
 const MAX_NAME_WORDS = 6000;
 
+/** An event that is over keeps its public copy for a month, so that shared links still explain themselves. */
+const PUBLIC_STATES = ["published", "ended"];
+
+/**
+ * What public copies borrow from others. A copy must follow when one of these fields changes: see
+ * refreshAuthor and refreshBorrowers. A test asks the builders, and fails when a field is missing here.
+ */
+const LENT = {
+  users: ["username", "privacyMode", "status"],
+  places: ["state", "name", "tags", "categoryId", "extraCategoryIds", "areaId", "point"],
+  organizations: ["name", "verified"],
+};
+
 const isActive = (user) => user?.status === "active";
 
 /** What the public copy of a source document should be right now, or null when it should not exist. */
 async function expectedItem(kind, id, source, read) {
-  if (!source || source.state !== "published") {
+  if (!PUBLIC_STATES.includes(source?.state)) {
     return null;
   }
   if (kind === "place") {
@@ -74,8 +87,8 @@ async function repairItem(kind, id, {isTrial = false} = {}) {
     const count = async (query) => (await transaction.get(query.count())).data().count;
     const item = refs.item(kind, id);
     const [source, actual] = await Promise.all([read(SOURCES[kind](id)), read(item)]);
-    // An ended event keeps its public copy for a month, so that shared links still explain themselves.
-    if (source?.state === "ended") {
+    // The hourly sweep took the copy away when the month was over. It stays away.
+    if (source?.state === "ended" && !actual) {
       return false;
     }
     const expected = await expectedItem(kind, id, source, read);
@@ -143,6 +156,25 @@ async function refreshAuthor(uid) {
   );
   for (const postId of commented) {
     await repairItem("update", postId);
+  }
+}
+
+/** Whether a change to a person, a place or an organizer concerns the copies that borrow from it. */
+function hasLentChanged(lender, before, after) {
+  const lent = (source) => LENT[lender].map((field) => source[field] ?? null);
+  return !sameItem(lent(before), lent(after));
+}
+
+/**
+ * Carries a change of a place or an organizer into every update and event that names it. `field` is
+ * how they name it: `placeId` or `organizationId`. Repeating it is harmless.
+ */
+async function refreshBorrowers(field, id) {
+  for (const [kind, collection] of [["update", "posts"], ["event", "events"]]) {
+    await eachDocument(
+      db.collection(collection).where(field, "==", id).orderBy("__name__"),
+      (doc) => repairItem(kind, doc.id)
+    );
   }
 }
 
@@ -302,4 +334,19 @@ async function rollUpWords(nowMs) {
   return words.length;
 }
 
-module.exports = {SOURCES, nightly, refreshAuthor, repairComment, repairItem, rollUpNumbers, rollUpStats, rollUpWords, sweepEvents};
+module.exports = {
+  LENT,
+  SOURCES,
+  expectedComment,
+  expectedItem,
+  hasLentChanged,
+  nightly,
+  refreshAuthor,
+  refreshBorrowers,
+  repairComment,
+  repairItem,
+  rollUpNumbers,
+  rollUpStats,
+  rollUpWords,
+  sweepEvents,
+};

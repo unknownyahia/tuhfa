@@ -47,6 +47,12 @@ function categoriesOf(place) {
   return place ? [place.categoryId, ...place.extraCategoryIds] : [];
 }
 
+/** Where something is. At a place, that is where the place is now: a pin gets corrected, and what was shared there with it. */
+function whereItIs(source, place) {
+  const {areaId, point} = place ?? source;
+  return {areaId, point};
+}
+
 /** Turns a checked LocationInput into the fields stored on a post or event. */
 function resolveLocation(location, place) {
   if (location.type === "place") {
@@ -74,17 +80,18 @@ function resolveLocation(location, place) {
 }
 
 function buildUpdateItem(postId, post, {authorName, place = null}) {
+  const {areaId, point} = whereItIs(post, place);
   return {
     ...BLANK,
     kind: "update",
     itemId: postId,
-    areaId: post.areaId,
+    areaId,
     placeId: post.placeId ?? null,
     placeName: placeSummary(place),
     categoryId: post.categoryId,
     title: post.title,
     body: post.text,
-    point: post.point,
+    point,
     precision: post.precision,
     authorId: post.userId,
     authorName,
@@ -97,18 +104,19 @@ function buildUpdateItem(postId, post, {authorName, place = null}) {
     searchTokens: buildSearchTokens({
       names: [post.title, place?.name],
       texts: [post.text, ...(place?.tags ?? [])],
-      areaId: post.areaId,
+      areaId,
       categories: [post.categoryId, ...categoriesOf(place)],
     }),
   };
 }
 
 function buildEventItem(eventId, event, {organization = null, place = null}) {
+  const {areaId, point} = whereItIs(event, place);
   return {
     ...BLANK,
     kind: "event",
     itemId: eventId,
-    areaId: event.areaId,
+    areaId,
     placeId: event.placeId ?? null,
     placeName: event.venueName ?
       {en: event.venueName, ar: event.venueName} :
@@ -118,7 +126,7 @@ function buildEventItem(eventId, event, {organization = null, place = null}) {
     titleAr: event.titleAr ?? null,
     body: event.description,
     bodyAr: event.descriptionAr ?? null,
-    point: event.point,
+    point,
     precision: event.precision,
     organizationId: event.organizationId ?? null,
     organizerName: organization?.name ?? event.organizerName ?? null,
@@ -135,7 +143,7 @@ function buildEventItem(eventId, event, {organization = null, place = null}) {
     searchTokens: buildSearchTokens({
       names: [{en: event.title, ar: event.titleAr ?? ""}, place?.name, event.venueName],
       texts: [organization?.name ?? event.organizerName, event.description, event.descriptionAr],
-      areaId: event.areaId,
+      areaId,
       categories: ["events", event.categoryId],
     }),
   };

@@ -51,7 +51,7 @@ const BREAKS = [
   ['an older copy overwrites a newer one', 'functions/src/posts.js', 'if (snapshot.data().version !== input.version) {', 'if (false) {', 'api'],
   ['moderators change the switches', 'functions/src/settings.js', '{admin: true}', '{staff: true}', 'api'],
   ['a hidden name is shown', 'functions/src/store.js', 'return user?.privacyMode === true || !user?.username ? null : user.username;', 'return user?.username ?? null;', 'api'],
-  ['a repair puts back what staff hid meanwhile', 'functions/src/maintenance.js', 'if (!source || source.state !== "published") {', 'if (!source) {', 'background'],
+  ['a repair puts back what staff hid meanwhile', 'functions/src/maintenance.js', 'if (!PUBLIC_STATES.includes(source?.state)) {', 'if (!source) {', 'background'],
   ['a deleted account leaves its words with the staff', 'functions/src/privacy.js', 'targetUserId: null, targetPreview: "",', 'targetUserId: null,', 'background'],
   ['the open book counts second looks as reports', 'functions/src/maintenance.js', 'const answered = closed.docs.filter((doc) => !isAppeal(doc))', 'const answered = closed.docs.filter(() => true)', 'background'],
   ['what people typed is kept with a crash', 'functions/src/usage.js', 'const message = scrub(v.requiredText(data, "message", 2000)).slice(0, 300);', 'const message = v.requiredText(data, "message", 2000).slice(0, 300);', 'usage'],

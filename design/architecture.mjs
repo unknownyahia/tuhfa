@@ -107,7 +107,7 @@ export function architecture(P) {
   ].forEach(([sign, what, how], i) => {
     cards.push(put(IN + (i % 3) * (CARD + 14), BACK + 143 + Math.floor(i / 3) * 142, CARD, 128, `border: 1.5px solid ${P.line}; border-radius: 22px; padding: 13px 15px`, `<b style="${ROW} gap: 9px; font-size: 18px; line-height: 25px; font-weight: 600; color: ${P.ink}">${icon(sign, 24, PINK)}${what}</b>${say(16.5, 23, P.ink2, how, 'margin-top: 4px; text-wrap: balance')}`));
   });
-  cards.push(put(IN, BACK + 427, INNER, 76, `border-radius: 22px; background: ${P.karakSoft}; padding: 0 20px; ${ROW} gap: 14px`, `${icon('clock', 28, P.karak)}<span>${say(17, 24, P.ink, '<b style="font-weight: 600">By itself</b> it tells whoever saved an event that it moved, and closes every hour what is over.')}${say(17, 24, P.ink, 'Each night at three it repairs copies, erases what was deleted a month ago and counts the open numbers.')}</span>`));
+  cards.push(put(IN, BACK + 427, INNER, 76, `border-radius: 22px; background: ${P.karakSoft}; padding: 0 20px; ${ROW} gap: 14px`, `${icon('clock', 28, P.karak)}<span>${say(17, 24, P.ink, '<b style="font-weight: 600">By itself</b> it carries a new name into every copy, says when a saved event has moved, and closes what is over.')}${say(17, 24, P.ink, 'Each night at three it repairs copies, erases what was deleted a month ago and counts the open numbers.')}</span>`));
 
   // ---- The data: the mark of Tuhfa, large. A shell that holds two pearls ------------------------------
   const BIG = 162;

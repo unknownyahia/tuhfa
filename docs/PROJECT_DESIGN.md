@@ -52,6 +52,7 @@ Before changing something, look here for what holds it up. Each rule has a test 
 | --- | --- | --- |
 | Hidden or deleted content is gone for everyone at once, with its comments and photo | public copies, [firestore.rules](../firestore.rules), [storage.rules](../storage.rules) | rules, photos, journeys |
 | No job puts it back, even one that runs at that moment | the transaction that writes a copy also reads its source: `repairItem` in [maintenance.js](../functions/src/maintenance.js) | background, rebuild |
+| What a copy borrows follows whoever lent it: a name, a corrected pin, the check mark | `LENT` in [maintenance.js](../functions/src/maintenance.js), and a trigger for each lender in [endpoints.js](../functions/src/endpoints.js) | background |
 | An exact position never leaves the device | ranking on the device. A pin is rounded to 3 decimals in [geo.ts](../mobile/src/shared/geo.ts) and again in [publicItems.js](../functions/src/publicItems.js) | api, shared, journeys |
 | A photo says nothing about where, when or with what it was taken | [photos.js](../functions/src/photos.js) draws it again from its pixels | photos, journeys |
 | No email address is ever public | names come from `username`. New accounts get "Member" and six characters | api |

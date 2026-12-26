@@ -85,9 +85,26 @@ exports.onUserChanged = onDocumentWritten(
     if (!before || !after || after.status === "deleting") {
       return;
     }
-    const watched = ["username", "privacyMode", "status"];
-    if (watched.some((field) => before[field] !== after[field])) {
+    if (maintenance.hasLentChanged("users", before, after)) {
       await maintenance.refreshAuthor(event.params.uid);
+    }
+  }
+);
+
+exports.onPlaceChanged = onDocumentUpdated(
+  {document: "places/{placeId}", region: REGION, retry: true, timeoutSeconds: 540},
+  async (event) => {
+    if (maintenance.hasLentChanged("places", event.data.before.data(), event.data.after.data())) {
+      await maintenance.refreshBorrowers("placeId", event.params.placeId);
+    }
+  }
+);
+
+exports.onOrganizationChanged = onDocumentUpdated(
+  {document: "organizations/{organizationId}", region: REGION, retry: true, timeoutSeconds: 540},
+  async (event) => {
+    if (maintenance.hasLentChanged("organizations", event.data.before.data(), event.data.after.data())) {
+      await maintenance.refreshBorrowers("organizationId", event.params.organizationId);
     }
   }
 );

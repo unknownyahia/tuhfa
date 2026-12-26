@@ -241,6 +241,61 @@ test('what staff hide while a new name reaches old updates and comments stays hi
   assert.equal((await e.read(`discoverableItems/${open.itemId}`)).commentCount, 25);
 });
 
+test('a place with a new name in a new spot takes along what was shared there', async () => {
+  const [author, host] = [await e.member(), await e.organizer()];
+  await e.refs.place('cafe').set({
+    state: 'published', name: { en: 'Old Cafe', ar: 'المقهى القديم' }, categoryId: 'coffee', extraCategoryIds: [], tags: [], areaId: 'doha', point: { lat: 25.28, lng: 51.53 }, updatedAt: e.Timestamp.now(), verifiedAt: null,
+  });
+  const location = { type: 'place', placeId: 'cafe' };
+  const copies = [(await author.call('publishPost', post({ location }))).itemId, (await host.call('saveEvent', event({ location }))).itemId];
+  const follows = (what, isThere) => Promise.all(copies.map((id) => e.eventually(`${what} on ${id}`, async () => isThere(await e.read(`discoverableItems/${id}`)))));
+
+  await e.refs.place('cafe').update({ name: { en: 'New Cafe', ar: 'المقهى الجديد' }, tags: ['terrace'], areaId: 'lusail', point: { lat: 25.42, lng: 51.51 } });
+  await follows('the new name', ({ placeName, searchTokens }) => placeName.en === 'New Cafe' && searchTokens.includes('w:new') && !searchTokens.includes('w:old'));
+  await follows('the new spot', ({ areaId, point }) => areaId === 'lusail' && point.lat === 25.42);
+
+  await e.refs.place('cafe').update({ state: 'hidden' });
+  await follows('no name of a hidden place', ({ placeName }) => placeName === null);
+});
+
+test('an organizer who loses the check mark loses it on every event, also on what is over', async () => {
+  const [host, admin] = [await e.organizer(), await e.member({ account: { role: 'admin' } })];
+  const [over, next] = [await host.call('saveEvent', event()), await host.call('saveEvent', event({ promoted: false }))];
+  await e.refs.event(over.eventId).update({ state: 'ended' });
+  assert.equal((await e.read(`discoverableItems/${over.itemId}`)).verified, true);
+
+  await admin.call('setOrganization', { requestId: e.newRequestId(), email: host.email, name: 'Another Name', verified: false, planLevel: 'organization_basic', planStatus: 'active' });
+  for (const { itemId } of [next, over]) {
+    await e.eventually(`the mark to go from ${itemId}`, async () => {
+      const { verified, organizerName } = await e.read(`discoverableItems/${itemId}`);
+      return !verified && organizerName === 'Another Name';
+    });
+  }
+});
+
+/** Asks the builders themselves, so it also finds a field that somebody lets a copy borrow next year. */
+test('whatever a public copy borrows is watched', async () => {
+  const lenders = {
+    users: { status: 'active', username: 'Name', privacyMode: false },
+    places: { state: 'published', name: { en: 'Cafe', ar: 'مقهى' }, categoryId: 'coffee', extraCategoryIds: [], tags: [], areaId: 'doha', point: { lat: 25.28, lng: 51.53 } },
+    organizations: { name: 'Organizer', verified: true },
+  };
+  const borrowed = Object.fromEntries(Object.keys(lenders).map((lender) => [lender, new Set()]));
+  const read = async ({ parent: { id: lender } }) => new Proxy(lenders[lender], {
+    get: (source, field) => {
+      if (field !== 'then') borrowed[lender].add(field);
+      return source[field];
+    },
+  });
+  const source = { state: 'published', userId: 'u', placeId: 'p', organizationId: 'o', title: 'Title', text: 'Text', description: 'Text', categoryId: 'coffee', areaId: 'doha' };
+  await maintenance.expectedItem('update', 'id', source, read);
+  await maintenance.expectedItem('event', 'id', source, read);
+  await maintenance.expectedComment('id', 'comment', source, read);
+  for (const [lender, fields] of Object.entries(borrowed)) {
+    assert.deepEqual([...fields].sort(), [...maintenance.LENT[lender]].sort(), lender);
+  }
+});
+
 test('an event that is moved to a later day while the sweep runs stays open', async () => {
   const host = await e.organizer();
   const { eventId } = await host.call('saveEvent', event());
