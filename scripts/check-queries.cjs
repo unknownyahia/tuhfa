@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Checks that every Firestore query has the index it needs, and that no index is left over.
+ * Checks that every Firestore query has the index it needs, that no index is left over, and that
+ * firebase.json asks for the database they were made for.
  *
  *   npm run queries:check               fail if something is missing (runs in CI)
  *   npm run queries:check -- --write    remember the queries as they are now
@@ -108,6 +109,22 @@ indexes.forEach((index, place) => {
     problems.push(`Nothing uses the index on ${index.collectionGroup} (${index.fields.map((field) => field.fieldPath).join(', ')}). Each one slows down writes, so remove it or list its query.`);
   }
 });
+
+// ---- Is it the database they were made for? ------------------------------------------------------
+
+/**
+ * A deploy makes the database when there is none yet, and firebase.json is all it knows about it.
+ * When no place is named there, Firebase's tool takes the United States, and a place can never be
+ * changed. The edition matters above: only "standard" makes an index for each single field by itself.
+ */
+const { firestore, emulators } = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf8'));
+const region = /"APP_REGION", \{default: "([^"]+)"/.exec(fs.readFileSync(path.join(root, 'functions/src/config.js'), 'utf8'))[1];
+if (firestore.location !== region) {
+  problems.push(`firebase.json: a new database would stand in ${firestore.location ?? 'the United States, because no place is named'}. The functions run in ${region}.`);
+}
+if (firestore.edition !== 'standard' || emulators.firestore.edition !== 'standard') {
+  problems.push('firebase.json: the edition of Firestore has to be "standard", for the database and for its emulator. docs/DECISIONS.md says why.');
+}
 
 if (problems.length > 0) {
   console.error(problems.join('\n'));

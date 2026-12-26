@@ -12,7 +12,7 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 | --- | --- | --- |
 | **We believed instead of looking** | pins, search, "Ready", the version, the phone apps, a measurement that found nothing, a simulated phone that was "just slow", where a login is kept, how many names were asked | what matters has a number, taken by something that does not know what we hope for. What people get is started and used, not only built |
 | **Something was read, then written later** | the repair, the search answer | read and write in one transaction. Keep an answer together with its question |
-| **One fact lived in two places** | the goals, the version, what a place is, the themes of the Android app, what a place or an organizer lends to what is shared there | one place, and a command that copies or compares |
+| **One fact lived in two places** | the goals, the version, what a place is, the themes of the Android app, what a place or an organizer lends to what is shared there, where the database stands | one place, and a command that copies or compares |
 | **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, a search without one, someone who gives only their approximate position, an answer that comes late, a website that does not stand at the top of its address, a guest at a button for members, a page that opens before it knows who is there | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
 | **Something could not be done later** | old versions, yesterday's totals, a history that was cleaned up | keep it from the first day |
 
@@ -25,6 +25,14 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 **Why nobody noticed.** That job looks at what changed in the last two days, so every fresh example was right the next morning. And the tests gave a new name to a person. Nobody asked who else has a name.
 **Fixed.** `onPlaceChanged` and `onOrganizationChanged` do what `onUserChanged` does. What copies borrow stands in one list, `LENT` in [maintenance.js](../functions/src/maintenance.js). At a place, a copy shows where the place is now. Events that are over follow too.
 **Guard.** `tests/background.emulator.test.cjs` "whatever a public copy borrows is watched" asks the builders themselves, so it also fails for a field that somebody borrows next year.
+
+### One forgotten step would have put the data in America
+
+**Seen.** The same day, when writing down which edition of Firestore this is made for. Nobody had said it, so we read what a deploy does when there is no database yet. It makes one, and without a place in `firebase.json` it takes the United States. A place can never be changed.
+**Why it happened.** The guide says "create the database in Doha", to a person. The tool reads `firebase.json`, and there nobody had said anything.
+**Why nobody noticed.** Nothing has been deployed yet, and an emulator has no place.
+**Fixed.** The place and the edition stand in [firebase.json](../firebase.json), and [the reason](DECISIONS.md#firestore-in-its-standard-edition) in the decisions. `npm run deploy` stops when the database and the functions are not in the same place.
+**Guard.** `scripts/check-queries.cjs` "a new database would stand in".
 
 ### Three sentences on the front page said too much
 

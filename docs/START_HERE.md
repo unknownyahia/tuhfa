@@ -142,7 +142,7 @@ Two Firebase projects: one to try things, one for people. Do all of this for sta
 1. On <https://console.firebase.google.com> add a project, for example `tuhfa-staging`. Analytics is not needed. Choose the Blaze plan: functions and photos need it.
 2. Set a budget alert at once: Google Cloud console, Billing, Budgets. Start with 20 US dollars.
 3. Authentication: turn on Email/Password. Under Templates, choose the sender name and edit the texts.
-4. Firestore: create the database in **me-central1 (Doha)**, in production mode. The place can never be changed.
+4. Firestore: create the database in its **Standard edition**, in **me-central1 (Doha)**, in production mode. The place can never be changed, and another edition means a new database. [Why this one](DECISIONS.md#firestore-in-its-standard-edition).
 5. Storage: Get started, also in **me-central1**.
 6. Project settings, Your apps: add a web app. Copy its values into `mobile/env/staging.json`. Also fill in `webOrigin` (`https://<project-id>.web.app` until there is a domain) and `supportEmail`, a mailbox that someone reads.
 7. Copy `functions/.env.example` to `functions/.env.<project-id>`. Commit both files. They hold no secrets.

@@ -30,7 +30,7 @@ function parseArgs(argv) {
   return args;
 }
 
-/** The app and the backend read the same facts from two files. They must agree before anything is sent. */
+/** The app, the backend and the database read the same facts from three files. They must agree before anything is sent. */
 function readSettings(name) {
   const env = JSON.parse(fs.readFileSync(path.join(root, 'mobile', 'env', `${name}.json`), 'utf8'));
   const projectId = env.firebase.projectId;
@@ -44,6 +44,11 @@ function readSettings(name) {
   const region = /^APP_REGION=(.*)$/m.exec(fs.readFileSync(settings, 'utf8'))?.[1].trim();
   if (region !== env.functionsRegion) {
     throw new Error(`The regions differ: ${region} in functions/.env.${projectId}, ${env.functionsRegion} in mobile/env/${name}.json.`);
+  }
+  // Firebase makes the database at the first deploy, when nobody has done it before. It can never be moved.
+  const { location } = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf8')).firestore;
+  if (region !== location) {
+    throw new Error(`The regions differ: ${region} in functions/.env.${projectId}, ${location} for the database in firebase.json.`);
   }
   return { projectId };
 }

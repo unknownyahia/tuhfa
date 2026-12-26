@@ -1,5 +1,7 @@
 {
   "firestore": {
+    "location": "me-central1",
+    "edition": "standard",
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
   },
@@ -86,7 +88,8 @@
       "port": 9099
     },
     "firestore": {
-      "port": 8080
+      "port": 8080,
+      "edition": "standard"
     },
     "functions": {
       "port": 5001

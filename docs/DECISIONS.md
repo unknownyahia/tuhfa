@@ -199,6 +199,13 @@ Going against a decision is fine, when its "look again" has come true or you kno
 **Instead of.** A dashboard that somebody has to look at. A long report twice a year.
 **Look again when.** A limit is raised for the second time. Then the limit is wrong, or we are.
 
+### Firestore in its Standard edition
+
+26 December 2026. Before that, nobody had said which one.
+**Why.** Every list here is live, and pages work without a connection. In both editions [only the simple queries can do that](https://firebase.google.com/docs/firestore/editions). Standard also makes an index for each single field by itself, and `npm run queries:check` counts on it.
+**Instead of.** The Enterprise edition. It can [join](https://firebase.google.com/docs/firestore/pipelines/perform-joins-with-sub-pipelines) since April 2026, and [since October](https://docs.cloud.google.com/firestore/docs/release-notes) its text search is finished, which [forgives slips](https://firebase.blog/posts/2026/04/firestore-pipelines-ga/). But those queries [are not live and do not work without a connection](https://firebase.google.com/docs/firestore/pipelines/get-started-with-pipelines), and its rules, too, [accept or refuse a whole query](https://firebase.google.com/docs/firestore/enterprise/security/rules-query). So the public copies would stay as they are.
+**Look again when.** People often reach "There are more", and do not find what they came for. Then ask its search with the same 2,141 names, before any other search service. The way there is [a new database and an import](https://firebase.google.com/docs/firestore/enterprise/migrate-standard-to-enterprise).
+
 ### Public copies instead of filters
 
 22 December 2026. More in [PROJECT_DESIGN.md](PROJECT_DESIGN.md).
