@@ -93,7 +93,7 @@ Without any key, the app draws Qatar's coast itself, on every platform ([QatarDr
 
 ## How good it is
 
-Asked with questions made from the names of 4,064 real places, on the half that nobody tuned on (23 December 2026):
+An open map gave 4,064 real places. One half helped to improve the search. The other half judges it, with 1,927 English and 214 Arabic names. Found means: among the first five results, in a town of 100 places (23 December 2026):
 
 | | Before | Now, English | Now, Arabic |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ Asked with questions made from the names of 4,064 real places, on the half that 
 | with one slip of the finger | 5% | 98% | 83% |
 | "cafes in Najma": how many of the first five are cafes, and there | 10% | 83% | 88% |
 
-Arabic slips are harder: words are shorter, and one letter more often makes another real word. `npm run measure -- search` asks again. Working on the search? Look at the other half: `node scripts/measure/search.cjs learn`.
+A slip needs a word of five letters, so the shortest names get none. Arabic slips are harder: words are shorter, and one letter more often makes another real word. `npm run measure -- search` asks again. Working on the search? Look at the other half: `node scripts/measure/search.cjs learn`.
 
 ## Add words, an area or a category
 

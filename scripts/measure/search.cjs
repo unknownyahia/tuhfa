@@ -33,10 +33,16 @@ const random = (seed) => {
   return () => crypto.createHash('sha256').update(`${seed}:${(count += 1)}`).digest().readUInt32BE(0) / 2 ** 32;
 };
 
+const readLines = () => fs.readFileSync(FILE, 'utf8').trim().split('\n').slice(1).map((line) => line.split(','));
+
+/** How many names are asked for, in each language. A share says little without them. */
+function namesAsked(half = 'judge') {
+  const names = readLines().filter((line) => line[0] === half);
+  return { en: names.filter(([, , , , en]) => en).length, ar: names.filter(([, , , , , ar]) => ar).length };
+}
+
 function readPlaces() {
-  const [, ...lines] = fs.readFileSync(FILE, 'utf8').trim().split('\n');
-  return lines.map((line, index) => {
-    const [half, category, lat, lng, en, ar] = line.split(',');
+  return readLines().map(([half, category, lat, lng, en, ar], index) => {
     const point = { lat: Number(lat), lng: Number(lng) };
     const areaId = shared.areaIdForPoint(point);
     return {
@@ -179,7 +185,7 @@ function measureSearch(half = 'judge') {
   };
 }
 
-module.exports = { measureSearch, readPlaces, search, slip };
+module.exports = { measureSearch, namesAsked, readPlaces, search, slip };
 
 if (require.main === module) {
   // node scripts/measure/search.cjs learn    asks the half that may be looked at

@@ -15,11 +15,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { board, DAY, DISPLAY, icon as kitIcon, ICONS, mark, NIGHT } from './canvas/kit.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { BREAKS } = createRequire(import.meta.url)('../scripts/measure/mutations.cjs');
+const require = createRequire(import.meta.url);
+const { BREAKS } = require('../scripts/measure/mutations.cjs');
+const asked = require('../scripts/measure/search.cjs').namesAsked();
+const NAMES = asked.en + asked.ar;
 const endpoints = fs.readFileSync(path.join(root, 'functions/src/endpoints.js'), 'utf8');
 const CALLS = endpoints.match(/^exports\.\w+ = callable\(/gm).length;
 const JOBS = endpoints.match(/^exports\.\w+ = on(Document|Schedule)\w*\(/gm).length;
-const NAMES = fs.readFileSync(path.join(root, 'tests/fixtures/places-in-qatar.csv'), 'utf8').trim().split('\n').length - 1;
 const DEMO = JSON.parse(fs.readFileSync(path.join(root, 'mobile/env/demo.json'), 'utf8')).webOrigin.replace('https://', '');
 
 const W = 1600;
@@ -172,7 +174,7 @@ export function architecture(P) {
     ['Both phone apps on a stand-in for a phone, and on simulated phones', 2],
     ['Whole journeys in Chrome, in both languages', 1],
     ['Automatic WCAG 2.2 AA checks, day and night', 1],
-    [`Search over ${NAMES.toLocaleString('en')} real names, against limits`, 1],
+    [`Search for ${NAMES.toLocaleString('en')} real names, against limits`, 1],
     [`${BREAKS.length} promises broken on purpose, one by one: each time a test has to notice`, 2],
   ]) {
     cards.push(put(CHECKS + 20, y, 390, rows * 22, 'display: flex; gap: 10px', `${icon('check', 22, P.sidra)}${say(16.5, 22, P.ink, what)}`));

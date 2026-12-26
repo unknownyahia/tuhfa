@@ -131,6 +131,13 @@ for (const [name, goal] of Object.entries(GOALS)) {
   }
 }
 
+/** "99% are found" says little without the names behind it. The measurement itself counts them. */
+const asked = require('./measure/search.cjs').namesAsked();
+const names = `${asked.en.toLocaleString('en')} English and ${asked.ar.toLocaleString('en')} Arabic names`;
+for (const file of ['README.md', 'docs/PROJECT_DESIGN.md', 'docs/specs/DISCOVERY.md']) {
+  if (!read(file).includes(names)) problems.push(`${file}  the search was asked with ${names}, and the page does not say so`);
+}
+
 /** A number such as "10K+ people" on the front page would be invented, or old tomorrow. */
 const boast = /\b\d[\d,.]*\s?(k|m)?\+/i.exec(read('mobile/src/features/landing/LandingScreen.web.tsx'));
 if (boast) problems.push(`mobile/src/features/landing/LandingScreen.web.tsx  "${boast[0]}" looks like an invented number`);

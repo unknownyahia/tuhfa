@@ -8,7 +8,7 @@ If people are to use it one day, this is the way there. [TASKS.md](TASKS.md) has
 
 | | Checked by |
 | --- | --- |
-| Browse, search in Arabic and English, map, details, directions, share, without an account | journeys in Chrome, accessibility in both languages, day and night |
+| Browse, search in Arabic and English, map, details, directions, share a link, without an account | journeys in Chrome, accessibility in both languages, day and night |
 | Accounts, saving, posting, comments, likes, inbox | the same, and every function in emulators |
 | Report, block, hide, suspend. Whoever a decision concerns is told and can ask for a second look, and staff can take one back | the same |
 | A page that says how it works, with the real points and how reports ended | the same |

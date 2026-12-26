@@ -10,11 +10,21 @@ Look at the kinds first. Most new mistakes are old ones in other clothes.
 
 | Kind | Seen in | So now |
 | --- | --- | --- |
-| **We believed instead of looking** | pins, search, "Ready", the version, the phone apps, a measurement that found nothing, a simulated phone that was "just slow", where a login is kept | what matters has a number, taken by something that does not know what we hope for. What people get is started and used, not only built |
+| **We believed instead of looking** | pins, search, "Ready", the version, the phone apps, a measurement that found nothing, a simulated phone that was "just slow", where a login is kept, how many names were asked | what matters has a number, taken by something that does not know what we hope for. What people get is started and used, not only built |
 | **Something was read, then written later** | the repair, the search answer | read and write in one transaction. Keep an answer together with its question |
 | **One fact lived in two places** | the goals, the version, what a place is, the themes of the Android app | one place, and a command that copies or compares |
 | **Only the good path was tried** | reports about things that are gone, no way back for staff, long names, places between areas, a form that was only looked at on a phone, typefaces that come late, a name that is also a wish, a corner that has a battery in it, a page with a keyboard on it, a start without a connection, a search without one, someone who gives only their approximate position, an answer that comes late, a website that does not stand at the top of its address, a guest at a button for members, a page that opens before it knows who is there | ask of every feature: and if it is gone, late, twice, very long, or wrong? On another computer, in the other language? |
 | **Something could not be done later** | old versions, yesterday's totals, a history that was cleaned up | keep it from the first day |
+
+## 26 December 2026
+
+### Three sentences on the front page said too much
+
+**Seen.** When the front page was explained in simple words, one sentence after the other. "Measured on 4,064 real places": the file holds that many, but the names of one half are never asked for, because that half helped to improve the search. The other half asks, with 1,927 English and 214 Arabic names. "Everything is ready" for a server: App Check is still open, and nothing has ever run on one. "Sharing works without an account": sharing a link does, sharing an update does not.
+**Why it happened.** Each sentence was short and nearly right. For the search, the larger number was the one at hand.
+**Why nobody noticed.** The shares themselves are measured with every change. Nobody asked: 99 percent of what?
+**Fixed.** The three sentences, and the number in the design, in the spec of the search and in the drawing.
+**Guard.** `scripts/check-docs.cjs` "the search was asked with" takes the number from the measurement. The sentence about the server links to its open task, so it cannot outlive it. For the third, only a reader who tries each sentence.
 
 ## 25 December 2026
 

@@ -16,7 +16,7 @@ Nothing to install and no account. Search, share an update, then look at it as a
 
 - **It finds things the way people ask.** "quiet cofee in Lusail" and "مقهى هادئ في لوسيل" lead to the same answer. When nothing fits, it tries the next best thing and says what it changed.
 - **It shows what is fresh.** Someone shares two lines about where they are. The ring around their letter empties within a day.
-- **It asks for nothing first.** Search, map, directions and sharing work without an account. Your position stays on your phone.
+- **It asks for nothing first.** Search, map, directions and sharing a link work without an account. Your position stays on your phone.
 - **It has every side of a real product.** Organizers with plans and limited slots. Staff with reports, a log of decisions and second looks. An inbox. "Download my data" and "Delete my account" that really do.
 - **Both languages are equal.** Every page in English and in Arabic, from right to left, by day and by night, on a phone and on a wide screen.
 
@@ -39,7 +39,7 @@ Nothing to install and no account. Search, share an update, then look at it as a
 
 - **The demo has no server.** The backend's own functions run in your tab, on [a small Firestore in memory](mobile/demo/database.cjs). [A test](tests/demo.emulator.test.cjs) fills that one and the real emulator with the same town, and compares every document.
 - **A lost answer does not publish twice.** A phone can lose its connection after the work is done and before the answer comes. Whatever creates something carries an id, and a repeat gets [the first answer](functions/src/store.js).
-- **Search without a search service.** Typos, two languages and Arabic spelling, [on the device](mobile/src/shared/search.ts). Measured on 4,064 real places in Qatar: 99% are found by name, and after a typo 98% in English and 83% in Arabic. [How it works](docs/specs/DISCOVERY.md).
+- **Search without a search service.** Typos, two languages and Arabic spelling, [on the device](mobile/src/shared/search.ts). Asked with 1,927 English and 214 Arabic names of real places in Qatar: 99% are found, and after a typo 98% in English and 83% in Arabic. [How it works](docs/specs/DISCOVERY.md).
 - **Photos forget where they were taken.** Each one is [drawn again from its pixels](functions/src/photos.js), so place, time and camera never reach anyone.
 - **Both phone apps are tried on simulated phones.** GitHub's computers build them and start them on an iPhone 17 and a Pixel 7. [Six journeys](tests/phones) find a place, share an update and open the main pages, in both languages, at night and with the largest letters.
 - **The tests are tested.** [One command](scripts/measure/mutations.cjs) breaks 43 promises in the code, one at a time, and a test has to notice each.
@@ -81,7 +81,7 @@ Sign in as `member@example.test` with the password `local-only`.
 A personal project. It runs whole on one computer and in the demo. Not proven yet:
 
 - **On a real phone.** Both apps pass all six journeys on simulated phones. Nobody has held them in a hand yet.
-- **On a server.** Everything is ready for one, and there is none. It is not in the stores.
+- **On a server.** It has never run on a real one. One lock is still open: [App Check](docs/TASKS.md#s-04-app-check), which lets only the real app talk to the backend. It is not in the stores.
 - **With real places.** The ones you see are samples.
 - **The Arabic.** It was written with AI, and no native editor has read it.
 

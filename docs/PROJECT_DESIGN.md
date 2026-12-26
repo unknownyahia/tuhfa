@@ -106,7 +106,7 @@ What the app or the backend newly takes from Firebase needs its twin there. `npm
 | What that costs | 4,000 visits a day are about 8 million reads a month. At 0.03 to 0.06 US dollars for 100,000, that is 2 to 5 dollars. Check the price for Doha |
 | First download of the website | 430 KB of code, compressed, plus the fonts and pictures of the page. `npm run measure` fails above 445 |
 | Pictures before anyone scrolls, on a phone | 500 KB on Home, 320 on Explore |
-| Finding a place by its name, with 4,064 real names | 99%. With one slip of the finger 98% in English, 83% in Arabic. [All of it](specs/DISCOVERY.md#how-good-it-is) |
+| Finding a place by its name, asked with 1,927 English and 214 Arabic names | 99%. With one slip of the finger 98% in English, 83% in Arabic. [All of it](specs/DISCOVERY.md#how-good-it-is) |
 | A first visit on a modest phone | the page after about 2 seconds, results after 3, and nothing jumps. Measured in Chrome with a processor four times slower, at 4.8 Mbit/s |
 | Photo as people see it | at most 1600 pixels, WebP |
 
